@@ -26,6 +26,7 @@ jobs:
       - name: Build predictions
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+          APIFOOTBALL_KEY: ${{ secrets.APIFOOTBALL_KEY }}
         run: python daily_run.py
       - name: Grade past predictions
         continue-on-error: true      # a grading problem must never block today's predictions
@@ -40,3 +41,4 @@ jobs:
           git diff --staged --quiet || git commit -m "Daily predictions"
           git pull --rebase
           git push
+          
