@@ -257,6 +257,78 @@ def api_fixtures(models, warnings, t0, t1):
     return rows
 
 
+# --------------------------------------------------------------------------- API-Football (api-football.com)
+APIF_IDS = {"E0": 39, "E1": 40, "E2": 41, "E3": 42, "EC": 43, "SC0": 179, "SC1": 180, "SC2": 183, "SC3": 184,
+            "D1": 78, "D2": 79, "I1": 135, "I2": 136, "SP1": 140, "SP2": 141, "F1": 61, "F2": 62,
+            "N1": 88, "B1": 144, "P1": 94, "T1": 203, "G1": 197}
+
+
+def get_apif_key():
+    k = os.environ.get("APIFOOTBALL_KEY", "").strip()
+    if k:
+        return k
+    p = os.path.join(HERE, "apifootball_key.txt")
+    return open(p).read().strip() if os.path.exists(p) else ""
+
+
+def apif_fixtures(models, warnings, t0, t1):
+    """One call per day returns every league's games that day. Optional: skipped quietly when there is no key."""
+    k = get_apif_key()
+    if not k:
+        print("  API-Football: no key (APIFOOTBALL_KEY), skipped")
+        return []
+    by_id = {v: c for c, v in APIF_IDS.items() if c in models}
+    rows, unmatched, calls, first = [], set(), 0, True
+    day = t0 - pd.Timedelta(days=1)
+    while day <= t1:
+        if not first:
+            time.sleep(6.5)                                           # free plan: 10 calls per minute
+        first = False
+        url = "https://v3.football.api-sports.io/fixtures?date=%s" % day.strftime("%Y-%m-%d")
+        day += pd.Timedelta(days=1)
+        data = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"x-apisports-key": k})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    data = json.loads(r.read().decode())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt == 0:
+                    time.sleep(60)
+                    continue
+                warnings.append("API-Football: error %s" % e.code)
+                break
+            except Exception as e:
+                warnings.append("API-Football: %s" % type(e).__name__)
+                break
+        if data is None:
+            break
+        errs = data.get("errors")
+        if errs:                                                      # a plan or request-limit message
+            msg = "; ".join(str(v) for v in (errs.values() if isinstance(errs, dict) else errs))
+            warnings.append("API-Football said: " + msg[:200])
+            break
+        calls += 1
+        for m in data.get("response", []):
+            code = by_id.get((m.get("league") or {}).get("id"))
+            fx = m.get("fixture") or {}
+            if not code or (fx.get("status") or {}).get("short") != "NS":
+                continue
+            ko = pd.to_datetime(fx["date"], utc=True).tz_localize(None) + pd.Timedelta(hours=WAT_HOURS)
+            teams = list(models[code]["idx"].keys())
+            hn, an = m["teams"]["home"].get("name"), m["teams"]["away"].get("name")
+            h, a = match_team([hn], teams), match_team([an], teams)
+            if h and a:
+                rows.append({"div": code, "home": h, "away": a, "date": ko.normalize(), "time": ko.strftime("%H:%M")})
+            else:
+                unmatched.add("%s (%s)" % (hn if not h else an, code))
+    if unmatched:
+        warnings.append("API-Football: could not match %d team name(s), so those games were left out: %s" % (len(unmatched), ", ".join(sorted(unmatched)[:8])))
+    print("  API-Football: %d call(s), %d games" % (calls, len(rows)))
+    return rows
+
+
 # --------------------------------------------------------------------------- log
 LOG = os.path.join(HERE, "predictions_log.csv")
 LOG_COLS = ["logged_at", "date", "league", "home", "away", "xg_home", "xg_away", "p_home", "p_draw", "p_away",
@@ -310,7 +382,14 @@ def run_automated():
             fx[k].update(date=r["date"], time=r["time"])          # the API has the confirmed date and time
         elif t0 <= r["date"] <= t1:
             fx[k] = r
-    print("  %d games from fixtures.csv, %d in total after adding the football-data.org API (key %s)" % (n_csv, len(fx), "found" if get_key() else "NOT FOUND"))
+    n_fd = len(fx)
+    for r in apif_fixtures(models, warnings, t0, t1):
+        k = (r["div"], r["home"], r["away"])
+        if k in fx:
+            fx[k].update(date=r["date"], time=r["time"])
+        elif t0 <= r["date"] <= t1:
+            fx[k] = r
+    print("  %d from fixtures.csv, %d after football-data.org (key %s), %d after API-Football" % (n_csv, n_fd, "found" if get_key() else "NOT FOUND", len(fx)))
 
     out_matches = []
     for (div, h, a), r in sorted(fx.items(), key=lambda kv: (kv[1]["date"], kv[1]["time"], kv[0][0])):
@@ -359,4 +438,4 @@ def run_automated():
 
 if __name__ == "__main__":
     run_automated()
-  
+      
