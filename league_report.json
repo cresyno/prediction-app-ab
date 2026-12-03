@@ -1,27 +1,27 @@
 {
- "generated": "2026-12-03T22:48:44",
+ "generated": "2026-12-03T23:09:52",
  "method": "Replayed about 18 months of past games per league; the model only saw earlier games.",
  "leagues": {
   "E0": {
-   "n": 492,
+   "n": 501,
    "unseen": 8,
-   "gain": 0.0563,
+   "gain": 0.0576,
    "team_hi": {
-    "n": 509,
+    "n": 519,
     "said": 0.812,
     "actual": 0.821
    },
    "over15_hi": {
-    "n": 374,
+    "n": 381,
     "said": 0.806,
-    "actual": 0.813
+    "actual": 0.814
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.056). Its 75%+ 'team scores' picks happened 82% of the time; it said 81% (509 picks).",
+   "why": "Beat plain guessing on results (gain 0.058). Its 75%+ 'team scores' picks happened 82% of the time; it said 81% (519 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.0923,
-    "0.5": 2.0822
+    "0.0": 2.0866,
+    "0.5": 2.077
    },
    "name": "Premier League"
   },
@@ -49,25 +49,25 @@
    "name": "Championship"
   },
   "E2": {
-   "n": 704,
+   "n": 716,
    "unseen": 39,
-   "gain": 0.0235,
+   "gain": 0.0228,
    "team_hi": {
-    "n": 470,
+    "n": 481,
     "said": 0.799,
-    "actual": 0.823
+    "actual": 0.825
    },
    "over15_hi": {
-    "n": 240,
-    "said": 0.788,
-    "actual": 0.833
+    "n": 247,
+    "said": 0.789,
+    "actual": 0.838
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.023). Its 75%+ 'team scores' picks happened 82% of the time; it said 80% (470 picks).",
+   "why": "Beat plain guessing on results (gain 0.023). Its 75%+ 'team scores' picks happened 82% of the time; it said 80% (481 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.1795,
-    "0.5": 2.1666
+    "0.0": 2.1762,
+    "0.5": 2.1631
    },
    "name": "League One"
   },
@@ -76,9 +76,9 @@
    "unseen": 37,
    "gain": 0.0206,
    "team_hi": {
-    "n": 494,
+    "n": 493,
     "said": 0.792,
-    "actual": 0.804
+    "actual": 0.803
    },
    "over15_hi": {
     "n": 253,
@@ -86,7 +86,7 @@
     "actual": 0.755
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.021). Its 75%+ 'team scores' picks happened 80% of the time; it said 79% (494 picks).",
+   "why": "Beat plain guessing on results (gain 0.021). Its 75%+ 'team scores' picks happened 80% of the time; it said 79% (493 picks).",
    "xg_weight": 0.5,
    "compare": {
     "0.0": 2.2067,
@@ -118,25 +118,25 @@
    "name": "National League"
   },
   "SC0": {
-   "n": 314,
+   "n": 320,
    "unseen": 3,
-   "gain": 0.0814,
+   "gain": 0.0862,
    "team_hi": {
-    "n": 285,
-    "said": 0.826,
-    "actual": 0.821
+    "n": 290,
+    "said": 0.827,
+    "actual": 0.824
    },
    "over15_hi": {
-    "n": 212,
+    "n": 217,
     "said": 0.801,
-    "actual": 0.783
+    "actual": 0.788
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.081). Its 75%+ 'team scores' picks happened 82% of the time; it said 83% (285 picks).",
+   "why": "Beat plain guessing on results (gain 0.086). Its 75%+ 'team scores' picks happened 82% of the time; it said 83% (290 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.0621,
-    "0.5": 2.0598
+    "0.0": 2.0488,
+    "0.5": 2.0465
    },
    "name": "Scottish Premiership"
   },
@@ -302,25 +302,25 @@
    "name": "Serie B"
   },
   "SP1": {
-   "n": 506,
+   "n": 508,
    "unseen": 13,
-   "gain": 0.0818,
+   "gain": 0.0832,
    "team_hi": {
-    "n": 360,
+    "n": 362,
     "said": 0.821,
-    "actual": 0.858
+    "actual": 0.859
    },
    "over15_hi": {
-    "n": 214,
+    "n": 216,
     "said": 0.804,
-    "actual": 0.827
+    "actual": 0.829
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.082). Its 75%+ 'team scores' picks happened 86% of the time; it said 82% (360 picks).",
+   "why": "Beat plain guessing on results (gain 0.083). Its 75%+ 'team scores' picks happened 86% of the time; it said 82% (362 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.0377,
-    "0.5": 2.0293
+    "0.0": 2.034,
+    "0.5": 2.026
    },
    "name": "La Liga"
   },
