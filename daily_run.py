@@ -1,53 +1,50 @@
 """
-daily_run.py  (safer version)
+daily_run.py  (version 2: 22 leagues)
 
-Drop-in replacement for the old daily_run.py. Keep football_ai.py as it is.
-What changed, in plain words:
-  1. Team names are matched strictly. If a team cannot be matched with confidence it is
-     SKIPPED and listed, instead of being guessed (the old code turned "Paris FC" into
-     "Paris SG").
-  2. Fixtures come only from leagues the free football-data.org plan really covers.
-     (The old code asked for Brazil's Serie A as "Belgian league", and for leagues the free
-     plan does not include, so those fixtures were empty or wrong.)
-  3. Upcoming games are taken with status SCHEDULED *and* TIMED (the old code only asked
-     for SCHEDULED, which can drop games whose kick-off time is already confirmed).
-  4. Kick-off times are shown in Nigerian time (WAT, UTC+1).
-  5. Nothing fails silently: every skipped game, failed download and stale data file is
-     printed and saved in predictions.json under "skipped" / "warnings".
-  6. Every first prediction of a game is appended to predictions_log.csv so the model can
-     later be graded on real games it predicted BEFORE they were played.
-  7. The API key is read from api_key.txt (next to this file) or the environment variable
-     FOOTBALL_DATA_API_KEY, so it does not have to live in the code.
+What it does every morning:
+  1. Downloads past results for 22 leagues (football-data.co.uk) and fits one goals model per league.
+  2. Gets the next few days of fixtures:
+       - football-data.co.uk fixtures.csv: all 22 leagues, team names identical to the results, no API key.
+       - football-data.org free API (only if you have a key): confirmed kick-off times for 8 of the leagues.
+  3. Writes predictions.json (for the page) and appends each game's first prediction to predictions_log.csv.
+
+Nothing fails silently: skipped games, failed downloads and old data are printed and saved in
+predictions.json under "skipped" and "warnings".
 """
 import os, re, csv, json, time, difflib, unicodedata, urllib.request, urllib.error
 import datetime as dt
+import numpy as np
 import pandas as pd
 import football_ai as fa
 
-# Leagues to run. Each needs (a) a results CSV on football-data.co.uk and
-# (b) a competition on the football-data.org FREE plan for the fixtures.
-RUN = ["E0", "E1", "SP1", "D1", "N1", "I1", "F1"]
-FREE_API = {"E0": "PL", "E1": "ELC", "SP1": "PD", "D1": "BL1", "N1": "DED", "I1": "SA", "F1": "FL1"}
-NAMES = {"E0": "Premier League", "E1": "Championship", "SP1": "La Liga", "D1": "Bundesliga",
-         "N1": "Eredivisie", "I1": "Serie A", "F1": "Ligue 1"}
-DAYS_AHEAD = 7
-WAT = pd.Timedelta(hours=1)        # Nigeria = UTC+1, no daylight saving
+RUN = list(fa.ACTIVE)                       # all 22 leagues
+DAYS_AHEAD = 5
+THIN_GAMES = 20                             # a team with fewer league games than this in the last ~13 months = "thin data"
+DEFAULT_WEIGHT = 0.0                        # shots weight until league_check.py has picked one for a league
 HERE = fa.HERE
+FIX_URL = "https://www.football-data.co.uk/fixtures.csv"
+FREE_API = {"E0": "PL", "E1": "ELC", "SP1": "PD", "D1": "BL1", "N1": "DED", "I1": "SA", "F1": "FL1", "P1": "PPL"}
+WAT_HOURS = 1                               # Nigeria = UTC+1, no daylight saving
 
-# --------------------------------------------------------------------------- names
+
+def now_utc():
+    return dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
+
+
+# --------------------------------------------------------------------------- names (only used for API rows)
 def norm(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
     s = re.sub(r"[^a-z0-9 ]+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
+
 DROP = {"fc", "afc", "cf", "ac", "sc", "sv", "ssc", "as", "us", "rc", "rcd", "cd", "ud", "calcio"}
 
-def key(s):
-    toks = [t for t in norm(s).split() if t not in DROP and not (t.isdigit() and len(t) <= 4)]
-    return " ".join(toks)
 
-# API name -> football-data.co.uk name. (Taken from the old file; the wrong
-# "Paris" -> "Paris SG" line is removed.)
+def key(s):
+    return " ".join(t for t in norm(s).split() if t not in DROP and not (t.isdigit() and len(t) <= 4))
+
+
 ALIAS_RAW = {
     "Manchester City": "Man City", "Manchester United": "Man United", "Nottingham Forest": "Nott'm Forest",
     "Wolverhampton Wanderers": "Wolves", "Tottenham Hotspur": "Tottenham", "Paris Saint-Germain": "Paris SG",
@@ -62,48 +59,44 @@ ALIAS_RAW = {
     "AC Milan": "Milan", "Parma Calcio 1913": "Parma", "US Sassuolo Calcio": "Sassuolo", "Como 1907": "Como",
     "Bologna FC 1909": "Bologna", "Hellas Verona FC": "Verona", "Genoa CFC": "Genoa", "OGC Nice": "Nice",
     "Angers SCO": "Angers", "FC Lorient": "Lorient", "Toulouse FC": "Toulouse", "Le Havre AC": "Le Havre",
-    "AJ Auxerre": "Auxerre", "FC Metz": "Metz", "FC Nantes": "Nantes", "Paris FC": "Paris FC",
+    "AJ Auxerre": "Auxerre", "FC Metz": "Metz", "FC Nantes": "Nantes",
     "Queens Park Rangers": "QPR", "West Bromwich Albion": "West Brom", "Blackburn Rovers": "Blackburn",
     "Birmingham City": "Birmingham", "Stoke City": "Stoke", "Derby County": "Derby", "Leeds United": "Leeds",
     "Coventry City": "Coventry", "Preston North End": "Preston", "Norwich City": "Norwich",
     "Charlton Athletic": "Charlton", "Swansea City": "Swansea", "Cardiff City": "Cardiff", "Hull City": "Hull",
-    "Ipswich Town": "Ipswich", "Sheffield United": "Sheffield United", "Sheffield Wednesday": "Sheffield Weds",
-    "Oxford United FC": "Oxford", "Leicester City": "Leicester", "Newcastle United": "Newcastle",
-    "West Ham United": "West Ham", "Brighton & Hove Albion": "Brighton", "AFC Bournemouth": "Bournemouth",
-    "Real Madrid CF": "Real Madrid", "FC Barcelona": "Barcelona", "Real Oviedo": "Oviedo", "Levante UD": "Levante",
-    "RCD Espanyol de Barcelona": "Espanyol", "RCD Mallorca": "Mallorca", "Elche CF": "Elche", "Girona FC": "Girona",
-    "CA Osasuna": "Osasuna", "Valencia CF": "Valencia", "Villarreal CF": "Villarreal", "Getafe CF": "Getafe",
-    "Sevilla FC": "Sevilla", "FC Augsburg": "Augsburg", "SV Werder Bremen": "Werder Bremen",
-    "VfB Stuttgart": "Stuttgart", "VfL Wolfsburg": "Wolfsburg", "TSG 1899 Hoffenheim": "Hoffenheim",
-    "1. FSV Mainz 05": "Mainz", "SC Freiburg": "Freiburg", "FC St. Pauli 1910": "St Pauli",
-    "1. FC Heidenheim 1846": "Heidenheim", "RB Leipzig": "RB Leipzig", "AFC Ajax": "Ajax",
-    "Feyenoord Rotterdam": "Feyenoord", "FC Twente '65": "Twente", "FC Utrecht": "Utrecht",
-    "SC Heerenveen": "Heerenveen", "NEC Nijmegen": "Nijmegen", "PEC Zwolle": "Zwolle", "FC Groningen": "Groningen",
-    "Sparta Rotterdam": "Sparta Rotterdam", "Go Ahead Eagles": "Go Ahead Eagles", "Fortuna Sittard": "For Sittard",
-    "NAC Breda": "NAC Breda", "Heracles Almelo": "Heracles", "FC Volendam": "Volendam", "Excelsior Rotterdam": "Excelsior",
+    "Ipswich Town": "Ipswich", "Sheffield Wednesday": "Sheffield Weds", "Oxford United": "Oxford",
+    "Leicester City": "Leicester", "Newcastle United": "Newcastle", "West Ham United": "West Ham",
+    "Brighton & Hove Albion": "Brighton", "AFC Bournemouth": "Bournemouth", "Real Madrid CF": "Real Madrid",
+    "FC Barcelona": "Barcelona", "RCD Espanyol de Barcelona": "Espanyol", "RCD Mallorca": "Mallorca",
+    "CA Osasuna": "Osasuna", "SV Werder Bremen": "Werder Bremen", "VfB Stuttgart": "Stuttgart",
+    "VfL Wolfsburg": "Wolfsburg", "TSG 1899 Hoffenheim": "Hoffenheim", "1. FSV Mainz 05": "Mainz",
+    "SC Freiburg": "Freiburg", "FC St. Pauli 1910": "St Pauli", "1. FC Heidenheim 1846": "Heidenheim",
+    "AFC Ajax": "Ajax", "Feyenoord Rotterdam": "Feyenoord", "FC Twente '65": "Twente", "SC Heerenveen": "Heerenveen",
+    "NEC Nijmegen": "Nijmegen", "PEC Zwolle": "Zwolle", "Fortuna Sittard": "For Sittard", "Heracles Almelo": "Heracles",
+    "Sport Lisboa e Benfica": "Benfica", "Sporting Clube de Portugal": "Sp Lisbon", "FC Porto": "Porto",
+    "Sporting Clube de Braga": "Sp Braga", "Vitória SC": "Guimaraes", "Vitória Sport Clube": "Guimaraes",
 }
 ALIAS = {key(k): v for k, v in ALIAS_RAW.items()}
 
 
 def match_team(api_names, model_teams):
-    """Return (team, how) or (None, reason). Never guesses loosely."""
     teams = set(model_teams)
     by_key = {}
     for t in model_teams:
         by_key.setdefault(key(t), []).append(t)
     names = [n for n in api_names if n]
-    for n in names:                                   # 1 exact
+    for n in names:
         if n in teams:
-            return n, "exact"
-    for n in names:                                   # 2 alias table (accents, FC/AC and years ignored)
+            return n
+    for n in names:
         t = ALIAS.get(key(n))
         if t in teams:
-            return t, "alias"
-    for n in names:                                   # 3 same name after removing FC/AC/years
+            return t
+    for n in names:
         c = by_key.get(key(n), [])
         if len(c) == 1:
-            return c[0], "clean"
-    best = []                                         # 4 very close spelling only
+            return c[0]
+    best = []
     for n in names:
         kn = key(n)
         for k, c in by_key.items():
@@ -111,89 +104,159 @@ def match_team(api_names, model_teams):
                 best.append((difflib.SequenceMatcher(None, kn, k).ratio(), c[0]))
     best.sort(reverse=True)
     if best and best[0][0] >= 0.88 and (len(best) == 1 or best[0][0] - best[1][0] >= 0.05):
-        return best[0][1], "close"
-    return None, "no safe match"
+        return best[0][1]
+    return None
 
 
-# --------------------------------------------------------------------------- API
-def get_key():
-    k = os.environ.get("FOOTBALL_DATA_API_KEY", "").strip()
-    if k:
-        return k, "env"
-    p = os.path.join(HERE, "api_key.txt")
-    if os.path.exists(p):
-        k = open(p).read().strip()
-        if k:
-            return k, "file"
-    return getattr(fa, "FOOTBALL_DATA_API_KEY", "").strip(), "code"
+# --------------------------------------------------------------------------- models
+def league_weights():
+    p = os.path.join(HERE, "league_report.json")
+    try:
+        d = json.load(open(p, encoding="utf-8")).get("leagues", {})
+        return {c: float(v["xg_weight"]) for c, v in d.items() if "xg_weight" in v}
+    except Exception:
+        return {}
 
 
-def fetch_fixtures(codes, warnings):
-    key_, src = get_key()
-    if not key_:
-        warnings.append("No API key found. Put it in api_key.txt next to this file.")
-        return []
-    if src == "code":
-        warnings.append("API key is still written inside football_ai.py. Move it to api_key.txt "
-                        "and make sure that file is NOT uploaded to GitHub.")
-    today = pd.Timestamp(dt.datetime.utcnow().date())
-    d1, d2 = today.strftime("%Y-%m-%d"), (today + pd.Timedelta(days=DAYS_AHEAD)).strftime("%Y-%m-%d")
-    rows = []
-    for i, code in enumerate(codes):
-        comp = FREE_API.get(code)
-        if comp is None:
-            warnings.append("%s: not covered by the free football-data.org plan, skipped" % code)
+def build_models(warnings):
+    W = league_weights()
+    models = {}
+    for code in RUN:
+        fa.XG_WEIGHT = W.get(code, DEFAULT_WEIGHT)
+        df = fa.load_results(code, True)
+        if df is None or len(df) < 100:
+            warnings.append("%s (%s): no usable results downloaded, league skipped" % (fa.LEAGUES.get(code, code), code))
             continue
-        if i:
-            time.sleep(6.5)                          # free plan: 10 calls per minute
-        url = "https://api.football-data.org/v4/competitions/%s/matches?dateFrom=%s&dateTo=%s" % (comp, d1, d2)
-        data = None
-        for attempt in range(2):
-            try:
-                req = urllib.request.Request(url, headers={"X-Auth-Token": key_})
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    data = json.loads(r.read().decode())
-                break
-            except urllib.error.HTTPError as e:
-                if e.code == 429 and attempt == 0:
-                    print("  rate limit hit, waiting 60 seconds...")
-                    time.sleep(60)
-                    continue
-                warnings.append("%s (%s): API error %s" % (code, comp, e.code))
-                break
-            except Exception as e:
-                warnings.append("%s (%s): %s" % (code, comp, type(e).__name__))
-                break
-        if not data:
-            continue
-        n = 0
-        for m in data.get("matches", []):
-            if m.get("status") not in ("SCHEDULED", "TIMED"):
-                continue                              # already played / live / postponed
-            ko = pd.to_datetime(m["utcDate"]).tz_convert("UTC").tz_localize(None) + WAT
-            h, a = m["homeTeam"], m["awayTeam"]
-            rows.append({"Div": code, "Date": ko, "Time": ko.strftime("%H:%M"),
-                         "H": [h.get("name"), h.get("shortName")], "A": [a.get("name"), a.get("shortName")]})
-            n += 1
-        print("  %-15s %d upcoming games" % (NAMES.get(code, code), n))
-    return rows
+        models[code] = fa.fit_league(df)
+        print("  %-22s %5d games, %2d teams, shots weight %.1f" % (fa.LEAGUES.get(code, code), len(df), len(models[code]["teams"]), fa.XG_WEIGHT))
+    return models, W
 
 
-# --------------------------------------------------------------------------- freshness + log
 def stale_warnings(codes):
     out = []
     season = fa.season_codes()[0]
     for c in codes:
         p = os.path.join(fa.DATA_DIR, "%s_%s.csv" % (c, season))
         if not os.path.exists(p):
-            out.append("%s: no results file for the current season (%s) - ratings use old data" % (c, season))
-        else:
-            age_h = (time.time() - os.path.getmtime(p)) / 3600
-            if age_h > 30:
-                out.append("%s: results data is %.0f hours old - download probably failed" % (c, age_h))
+            out.append("%s: no results file for the current season (%s), ratings use older seasons only" % (fa.LEAGUES.get(c, c), season))
+        elif (time.time() - os.path.getmtime(p)) / 3600 > 30:
+            out.append("%s: results data is %.0f hours old, the download probably failed" % (fa.LEAGUES.get(c, c), (time.time() - os.path.getmtime(p)) / 3600))
     return out
 
 
+# --------------------------------------------------------------------------- fixtures
+def uk_to_wat(date, hhmm):
+    """football-data.co.uk times are UK local time. Returns Nigerian time as a Timestamp."""
+    try:
+        h, m = [int(x) for x in str(hhmm).strip().split(":")[:2]]
+    except Exception:
+        return None
+    naive = dt.datetime(date.year, date.month, date.day, h, m)
+    try:
+        from zoneinfo import ZoneInfo
+        utc = naive.replace(tzinfo=ZoneInfo("Europe/London")).astimezone(dt.timezone.utc).replace(tzinfo=None)
+    except Exception:
+        utc = naive - dt.timedelta(hours=1 if 4 <= date.month <= 10 else 0)       # rough BST/GMT fallback
+    return pd.Timestamp(utc + dt.timedelta(hours=WAT_HOURS))
+
+
+def csv_fixtures(models, warnings, t0, t1):
+    raw = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(FIX_URL, headers={"User-Agent": "Mozilla/5.0"})
+            raw = urllib.request.urlopen(req, timeout=30).read()
+            if len(raw) > 100:
+                os.makedirs(fa.DATA_DIR, exist_ok=True)
+                open(os.path.join(fa.DATA_DIR, "fixtures.csv"), "wb").write(raw)
+                break
+            raw = None
+        except Exception:
+            time.sleep(2)
+    if raw is None:
+        p = os.path.join(fa.DATA_DIR, "fixtures.csv")
+        if os.path.exists(p):
+            raw = open(p, "rb").read()
+            warnings.append("fixtures.csv could not be downloaded, so an older saved copy was used")
+        else:
+            warnings.append("fixtures.csv could not be downloaded and there is no saved copy")
+            return []
+    df = fa.parse_csv(raw)
+    for c in ("Div", "Date", "HomeTeam", "AwayTeam"):
+        if c not in df.columns:
+            warnings.append("fixtures.csv has no %s column, so it could not be used" % c)
+            return []
+    df = df.dropna(subset=["Div", "Date", "HomeTeam", "AwayTeam"]).copy()
+    df["Date"] = fa.parse_dates(df["Date"])
+    df = df.dropna(subset=["Date"])
+    rows = []
+    for r in df.to_dict("records"):
+        div = str(r["Div"]).strip()
+        if div not in models:
+            continue
+        ko = uk_to_wat(r["Date"], r.get("Time")) if "Time" in df.columns else None
+        day = (ko.normalize() if ko is not None else r["Date"])
+        if day < t0 or day > t1:
+            continue
+        if ko is not None and ko < pd.Timestamp(now_utc() + dt.timedelta(hours=WAT_HOURS)) - pd.Timedelta(minutes=5):
+            continue                                              # already kicked off
+        rows.append({"div": div, "home": str(r["HomeTeam"]).strip(), "away": str(r["AwayTeam"]).strip(),
+                     "date": day, "time": ko.strftime("%H:%M") if ko is not None else ""})
+    return rows
+
+
+def get_key():
+    k = os.environ.get("FOOTBALL_DATA_API_KEY", "").strip()
+    if k:
+        return k
+    p = os.path.join(HERE, "api_key.txt")
+    if os.path.exists(p):
+        return open(p).read().strip()
+    return ""
+
+
+def api_fixtures(models, warnings, t0, t1):
+    k = get_key()
+    if not k:
+        return []
+    d1, d2 = (t0 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), (t1 + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    rows, first = [], True
+    for code, comp in FREE_API.items():
+        if code not in models:
+            continue
+        if not first:
+            time.sleep(6.5)                                       # free plan: 10 calls per minute
+        first = False
+        url = "https://api.football-data.org/v4/competitions/%s/matches?dateFrom=%s&dateTo=%s" % (comp, d1, d2)
+        data = None
+        for attempt in range(2):
+            try:
+                req = urllib.request.Request(url, headers={"X-Auth-Token": k})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    data = json.loads(r.read().decode())
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 429 and attempt == 0:
+                    time.sleep(60)
+                    continue
+                warnings.append("%s (%s): kick-off times API error %s" % (fa.LEAGUES.get(code, code), comp, e.code))
+                break
+            except Exception as e:
+                warnings.append("%s (%s): kick-off times API %s" % (fa.LEAGUES.get(code, code), comp, type(e).__name__))
+                break
+        for m in (data or {}).get("matches", []):
+            if m.get("status") not in ("SCHEDULED", "TIMED"):
+                continue
+            ko = pd.to_datetime(m["utcDate"]).tz_convert("UTC").tz_localize(None) + pd.Timedelta(hours=WAT_HOURS)
+            teams = list(models[code]["idx"].keys())
+            h = match_team([m["homeTeam"].get("name"), m["homeTeam"].get("shortName")], teams)
+            a = match_team([m["awayTeam"].get("name"), m["awayTeam"].get("shortName")], teams)
+            if h and a:
+                rows.append({"div": code, "home": h, "away": a, "date": ko.normalize(), "time": ko.strftime("%H:%M")})
+    return rows
+
+
+# --------------------------------------------------------------------------- log
 LOG = os.path.join(HERE, "predictions_log.csv")
 LOG_COLS = ["logged_at", "date", "league", "home", "away", "xg_home", "xg_away", "p_home", "p_draw", "p_away",
             "p_over05", "p_over15", "p_over25", "p_btts_yes", "p_home_o05", "p_away_o05"]
@@ -208,73 +271,85 @@ def log_predictions(matches):
     new = [m for m in matches if (m["date"], m["home"], m["away"]) not in seen]
     if not new:
         return 0
-    write_head = not os.path.exists(LOG)
+    head = not os.path.exists(LOG)
     with open(LOG, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        if write_head:
+        if head:
             w.writerow(LOG_COLS)
         for m in new:
-            S = m["markets"]
-            tg = S["Team Goals"]
+            S, tg = m["markets"], m["markets"]["Team Goals"]
             w.writerow([dt.datetime.now().isoformat(timespec="seconds"), m["date"], m["league"], m["home"], m["away"],
                         m["xg_home"], m["xg_away"], round(S["Result"]["Home Win"], 4), round(S["Result"]["Draw"], 4),
-                        round(S["Result"]["Away Win"], 4), round(S["Total Goals"]["Over 0.5"], 4),
-                        round(S["Total Goals"]["Over 1.5"], 4), round(S["Total Goals"]["Over 2.5"], 4),
-                        round(S["BTTS"]["Yes"], 4), round(tg["%s Over 0.5" % m["home"]], 4),
-                        round(tg["%s Over 0.5" % m["away"]], 4)])
+                        round(S["Result"]["Away Win"], 4), round(S["Total Goals"]["Over 0.5"], 4), round(S["Total Goals"]["Over 1.5"], 4),
+                        round(S["Total Goals"]["Over 2.5"], 4), round(S["BTTS"]["Yes"], 4),
+                        round(tg["%s Over 0.5" % m["home"]], 4), round(tg["%s Over 0.5" % m["away"]], 4)])
     return len(new)
 
 
 # --------------------------------------------------------------------------- main
 def run_automated():
     warnings, skipped = [], []
-    fa.ACTIVE = list(RUN)
-    fa.LEAGUES.update(NAMES)
-    print("Building models...")
-    models = fa.build_all(force=True)
+    print("Building models for %d leagues..." % len(RUN))
+    models, W = build_models(warnings)
     if not models:
         print("!! No models could be built (results download failed?). Nothing written.")
         return
     warnings += stale_warnings(list(models))
+
+    t0 = pd.Timestamp(now_utc() + dt.timedelta(hours=WAT_HOURS)).normalize()
+    t1 = t0 + pd.Timedelta(days=DAYS_AHEAD - 1)
     print("Fetching fixtures...")
-    fx = fetch_fixtures([c for c in RUN if c in models], warnings)
-    if not fx:
-        print("!! No fixtures received.")
-        for w in warnings:
-            print("  WARNING:", w)
-        return
+    fx = {}
+    for r in csv_fixtures(models, warnings, t0, t1):
+        fx[(r["div"], r["home"], r["away"])] = r
+    n_csv = len(fx)
+    for r in api_fixtures(models, warnings, t0, t1):
+        k = (r["div"], r["home"], r["away"])
+        if k in fx:
+            fx[k].update(date=r["date"], time=r["time"])          # the API has the confirmed date and time
+        elif t0 <= r["date"] <= t1:
+            fx[k] = r
+    print("  %d games from fixtures.csv, %d in total after adding the kick-off times API" % (n_csv, len(fx)))
 
     out_matches = []
-    for r in sorted(fx, key=lambda r: (r["Date"], r["Div"])):
-        m = models[r["Div"]]
-        teams = list(m["idx"].keys())
-        h, hw = match_team(r["H"], teams)
-        a, aw = match_team(r["A"], teams)
-        if not h or not a:
-            miss = [("%s" % r["H"][0]) if not h else None, ("%s" % r["A"][0]) if not a else None]
-            skipped.append("%s: %s vs %s - team not in model: %s" % (NAMES[r["Div"]], r["H"][0], r["A"][0],
-                           ", ".join(x for x in miss if x)))
+    for (div, h, a), r in sorted(fx.items(), key=lambda kv: (kv[1]["date"], kv[1]["time"], kv[0][0])):
+        m = models[div]
+        miss = [t for t in (h, a) if t not in m["idx"]]
+        if miss:
+            skipped.append("%s: %s v %s, no history for %s (new team?)" % (fa.LEAGUES.get(div, div), h, a, " and ".join(miss)))
             continue
         try:
             res = fa.analyse(m, h, a)
         except Exception as e:
-            skipped.append("%s: %s vs %s - %s" % (NAMES[r["Div"]], h, a, e))
+            skipped.append("%s: %s v %s, %s" % (fa.LEAGUES.get(div, div), h, a, e))
             continue
         out_matches.append({
-            "league": NAMES[r["Div"]], "date": r["Date"].strftime("%Y-%m-%d"), "time": r["Time"],
+            "league": fa.LEAGUES.get(div, div), "div": div, "date": r["date"].strftime("%Y-%m-%d"), "time": r["time"],
             "home": res["home"], "away": res["away"],
             "xg_home": round(res["xg_h"], 2), "xg_away": round(res["xg_a"], 2),
             "markets": res["sections"], "form_home": res["form_h"], "form_away": res["form_a"],
+            "thin_home": m["recent"].get(h, 0) < THIN_GAMES, "thin_away": m["recent"].get(a, 0) < THIN_GAMES,
         })
 
+    if not out_matches:
+        print("!! No games to predict in the next %d days. predictions.json was not changed." % DAYS_AHEAD)
+        for w in warnings:
+            print("  WARNING:", w)
+        return
     out = {"generated": dt.datetime.now().isoformat(timespec="seconds"), "times": "Nigerian time (WAT)",
-           "matches": out_matches, "skipped": skipped, "warnings": warnings}
+           "leagues": len(models), "matches": out_matches, "skipped": skipped, "warnings": warnings,
+           "shots_weight": {c: W.get(c, DEFAULT_WEIGHT) for c in models}}
     with open(os.path.join(HERE, "predictions.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     added = log_predictions(out_matches)
-    print("\n=== Saved %d matches (%d new rows in predictions_log.csv) ===" % (len(out_matches), added))
+    per = {}
+    for m in out_matches:
+        per[m["league"]] = per.get(m["league"], 0) + 1
+    print("\n=== Saved %d games in %d leagues (%d new rows in predictions_log.csv) ===" % (len(out_matches), len(per), added))
+    for k_, v in sorted(per.items(), key=lambda kv: -kv[1]):
+        print("  %-22s %d" % (k_, v))
     if skipped:
-        print("\nSKIPPED (%d) - shown so nothing is hidden:" % len(skipped))
+        print("\nSKIPPED (%d), shown so nothing is hidden:" % len(skipped))
         for s in skipped:
             print("  -", s)
     for w in warnings:
@@ -283,4 +358,3 @@ def run_automated():
 
 if __name__ == "__main__":
     run_automated()
-        
