@@ -39,6 +39,7 @@ jobs:
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --staged --quiet || git commit -m "Daily predictions"
-          git pull --rebase
+          git status --short | head -20
+          git pull --rebase --autostash
           git push
           
