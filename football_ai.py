@@ -12,6 +12,16 @@ LEAGUES = {
     "SP1": "La Liga", "SP2": "La Liga 2", "F1": "Ligue 1", "F2": "Ligue 2",
     "N1": "Eredivisie", "B1": "Belgian Pro League", "P1": "Primeira Liga", "T1": "Turkish Super Lig", "G1": "Greek Super League",
 }
+
+# --- EXTRA leagues: football-data.co.uk keeps one file per league (all seasons) in /new/. No shots data there. ---
+EXTRA = {
+    "AUT": "Austrian Bundesliga", "SWZ": "Swiss Super League", "DNK": "Danish Superliga", "POL": "Polish Ekstraklasa",
+    "ROU": "Romanian Liga 1", "NOR": "Norwegian Eliteserien", "SWE": "Swedish Allsvenskan", "FIN": "Finnish Veikkausliiga",
+    "IRL": "Irish Premier Division", "BRA": "Brazil Serie A", "ARG": "Argentina Liga", "MEX": "Mexico Liga MX",
+    "USA": "MLS", "JPN": "Japan J1 League",
+}
+EXTRA_URL = "https://www.football-data.co.uk/new/{c}.csv"
+LEAGUES.update(EXTRA)
 ACTIVE = list(LEAGUES)
 
 SEASONS_BACK = 4; XI = 0.0019; SHRINK = 2.0; MAX_GOALS = 10
@@ -63,7 +73,28 @@ def season_codes():
     start = TODAY.year if TODAY.month >= 7 else TODAY.year - 1
     return ["%02d%02d" % (s % 100, (s + 1) % 100) for s in range(start, start - SEASONS_BACK, -1)]
 
+def load_extra(code, force=False):
+    """One file per league. Column names are matched loosely because these files differ a little from the main ones."""
+    raw = get(EXTRA_URL.format(c=code), "%s_extra.csv" % code, 6, force)
+    if raw is None: return None
+    df = parse_csv(raw)
+    low = {str(c).strip().lower(): c for c in df.columns}
+    pick = lambda *names: next((low[n] for n in names if n in low), None)
+    cols = [pick("date"), pick("home", "hometeam"), pick("away", "awayteam"), pick("hg", "fthg"), pick("ag", "ftag")]
+    if any(c is None for c in cols): return None
+    out = pd.DataFrame({"Date": parse_dates(df[cols[0]]), "HomeTeam": df[cols[1]].astype(str).str.strip(),
+                        "AwayTeam": df[cols[2]].astype(str).str.strip(),
+                        "FTHG": pd.to_numeric(df[cols[3]], errors="coerce"), "FTAG": pd.to_numeric(df[cols[4]], errors="coerce")})
+    out["HST"] = np.nan; out["AST"] = np.nan
+    out = out.dropna(subset=["Date", "FTHG", "FTAG"])
+    out = out[out["Date"] >= TODAY - pd.Timedelta(days=365 * SEASONS_BACK)]
+    if out.empty: return None
+    out = out.sort_values("Date").reset_index(drop=True)
+    out["FTHG"], out["FTAG"] = out["FTHG"].astype(int), out["FTAG"].astype(int)
+    return out
+
 def load_results(code, force=False):
+    if code in EXTRA: return load_extra(code, force)
     frames = []
     seasons = season_codes()
     base = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"]
