@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T05:14:58",
+ "generated": "2026-12-03T05:24:57",
  "method": "Replayed about 18 months of past games per league; the model only saw earlier games.",
  "leagues": {
   "E0": {
@@ -49,25 +49,25 @@
    "name": "Championship"
   },
   "E2": {
-   "n": 692,
+   "n": 704,
    "unseen": 39,
-   "gain": 0.0234,
+   "gain": 0.0235,
    "team_hi": {
-    "n": 460,
+    "n": 470,
     "said": 0.799,
-    "actual": 0.824
+    "actual": 0.823
    },
    "over15_hi": {
-    "n": 232,
-    "said": 0.789,
-    "actual": 0.832
+    "n": 240,
+    "said": 0.788,
+    "actual": 0.833
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.023). Its 75%+ 'team scores' picks happened 82% of the time; it said 80% (460 picks).",
+   "why": "Beat plain guessing on results (gain 0.023). Its 75%+ 'team scores' picks happened 82% of the time; it said 80% (470 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.1771,
-    "0.5": 2.1643
+    "0.0": 2.1795,
+    "0.5": 2.1666
    },
    "name": "League One"
   },
@@ -118,25 +118,25 @@
    "name": "National League"
   },
   "SC0": {
-   "n": 308,
+   "n": 314,
    "unseen": 3,
-   "gain": 0.0838,
+   "gain": 0.0814,
    "team_hi": {
-    "n": 279,
-    "said": 0.827,
-    "actual": 0.817
+    "n": 285,
+    "said": 0.826,
+    "actual": 0.821
    },
    "over15_hi": {
-    "n": 208,
+    "n": 212,
     "said": 0.801,
-    "actual": 0.779
+    "actual": 0.783
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.084). Its 75%+ 'team scores' picks happened 82% of the time; it said 83% (279 picks).",
+   "why": "Beat plain guessing on results (gain 0.081). Its 75%+ 'team scores' picks happened 82% of the time; it said 83% (285 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.0693,
-    "0.5": 2.0673
+    "0.0": 2.0621,
+    "0.5": 2.0598
    },
    "name": "Scottish Premiership"
   },
@@ -233,25 +233,25 @@
    "name": "Bundesliga"
   },
   "D2": {
-   "n": 397,
+   "n": 406,
    "unseen": 17,
-   "gain": 0.0116,
+   "gain": 0.0119,
    "team_hi": {
-    "n": 528,
+    "n": 539,
     "said": 0.805,
-    "actual": 0.771
+    "actual": 0.772
    },
    "over15_hi": {
-    "n": 362,
-    "said": 0.814,
-    "actual": 0.79
+    "n": 370,
+    "said": 0.815,
+    "actual": 0.789
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.012). Its 75%+ 'team scores' picks happened 77% of the time; it said 80% (528 picks).",
+   "why": "Beat plain guessing on results (gain 0.012). Its 75%+ 'team scores' picks happened 77% of the time; it said 80% (539 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.1344,
-    "0.5": 2.1157
+    "0.0": 2.1316,
+    "0.5": 2.1135
    },
    "name": "2. Bundesliga"
   },
@@ -325,25 +325,25 @@
    "name": "La Liga"
   },
   "SP2": {
-   "n": 604,
+   "n": 615,
    "unseen": 20,
-   "gain": 0.0141,
+   "gain": 0.0151,
    "team_hi": {
-    "n": 356,
-    "said": 0.794,
-    "actual": 0.803
+    "n": 362,
+    "said": 0.795,
+    "actual": 0.807
    },
    "over15_hi": {
-    "n": 181,
+    "n": 185,
     "said": 0.792,
-    "actual": 0.779
+    "actual": 0.778
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.014). Its 75%+ 'team scores' picks happened 80% of the time; it said 79% (356 picks).",
+   "why": "Beat plain guessing on results (gain 0.015). Its 75%+ 'team scores' picks happened 81% of the time; it said 80% (362 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.2224,
-    "0.5": 2.2033
+    "0.0": 2.2185,
+    "0.5": 2.2004
    },
    "name": "La Liga 2"
   },
@@ -417,71 +417,71 @@
    "name": "Eredivisie"
   },
   "B1": {
-   "n": 401,
+   "n": 410,
    "unseen": 18,
-   "gain": 0.0753,
+   "gain": 0.0722,
    "team_hi": {
-    "n": 327,
+    "n": 338,
     "said": 0.81,
-    "actual": 0.817
+    "actual": 0.811
    },
    "over15_hi": {
-    "n": 225,
+    "n": 232,
     "said": 0.794,
-    "actual": 0.778
+    "actual": 0.772
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.075). Its 75%+ 'team scores' picks happened 82% of the time; it said 81% (327 picks).",
+   "why": "Beat plain guessing on results (gain 0.072). Its 75%+ 'team scores' picks happened 81% of the time; it said 81% (338 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.1004,
-    "0.5": 2.0903
+    "0.0": 2.1126,
+    "0.5": 2.1004
    },
    "name": "Belgian Pro League"
   },
   "P1": {
-   "n": 391,
+   "n": 400,
    "unseen": 13,
-   "gain": 0.156,
+   "gain": 0.1533,
    "team_hi": {
-    "n": 292,
-    "said": 0.838,
+    "n": 300,
+    "said": 0.837,
     "actual": 0.873
    },
    "over15_hi": {
-    "n": 163,
+    "n": 164,
     "said": 0.813,
-    "actual": 0.785
+    "actual": 0.787
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.156). Its 75%+ 'team scores' picks happened 87% of the time; it said 84% (292 picks).",
+   "why": "Beat plain guessing on results (gain 0.153). Its 75%+ 'team scores' picks happened 87% of the time; it said 84% (300 picks).",
    "xg_weight": 0.0,
    "compare": {
-    "0.0": 2.0239,
-    "0.5": 2.0307
+    "0.0": 2.0257,
+    "0.5": 2.0317
    },
    "name": "Primeira Liga"
   },
   "T1": {
-   "n": 401,
+   "n": 410,
    "unseen": 13,
-   "gain": 0.0815,
+   "gain": 0.0832,
    "team_hi": {
-    "n": 316,
+    "n": 326,
     "said": 0.82,
-    "actual": 0.82
+    "actual": 0.819
    },
    "over15_hi": {
-    "n": 250,
+    "n": 256,
     "said": 0.803,
     "actual": 0.812
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.082). Its 75%+ 'team scores' picks happened 82% of the time; it said 82% (316 picks).",
+   "why": "Beat plain guessing on results (gain 0.083). Its 75%+ 'team scores' picks happened 82% of the time; it said 82% (326 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.0979,
-    "0.5": 2.0865
+    "0.0": 2.0921,
+    "0.5": 2.0824
    },
    "name": "Turkish Super Lig"
   },
