@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 import football_ai as fa
 
-RUN = list(fa.ACTIVE)                       # all 22 leagues
+RUN = list(fa.ACTIVE)                       # 22 main leagues + 14 extra leagues
 DAYS_AHEAD = 7
 THIN_GAMES = 20                             # a team with fewer league games than this in the last ~13 months = "thin data"
 DEFAULT_WEIGHT = 0.0                        # shots weight until league_check.py has picked one for a league
@@ -136,7 +136,7 @@ def stale_warnings(codes):
     out = []
     season = fa.season_codes()[0]
     for c in codes:
-        p = os.path.join(fa.DATA_DIR, "%s_%s.csv" % (c, season))
+        p = os.path.join(fa.DATA_DIR, ("%s_extra.csv" % c) if c in fa.EXTRA else ("%s_%s.csv" % (c, season)))
         if not os.path.exists(p):
             out.append("%s: no results file for the current season (%s), ratings use older seasons only" % (fa.LEAGUES.get(c, c), season))
         elif (time.time() - os.path.getmtime(p)) / 3600 > 30:
@@ -260,7 +260,9 @@ def api_fixtures(models, warnings, t0, t1):
 # --------------------------------------------------------------------------- API-Football (api-football.com)
 APIF_IDS = {"E0": 39, "E1": 40, "E2": 41, "E3": 42, "EC": 43, "SC0": 179, "SC1": 180, "SC2": 183, "SC3": 184,
             "D1": 78, "D2": 79, "I1": 135, "I2": 136, "SP1": 140, "SP2": 141, "F1": 61, "F2": 62,
-            "N1": 88, "B1": 144, "P1": 94, "T1": 203, "G1": 197}
+            "N1": 88, "B1": 144, "P1": 94, "T1": 203, "G1": 197,
+            "AUT": 218, "SWZ": 207, "DNK": 119, "POL": 106, "ROU": 283, "NOR": 103, "SWE": 113, "FIN": 244,
+            "IRL": 357, "BRA": 71, "ARG": 128, "MEX": 262, "USA": 253, "JPN": 98}
 
 
 def get_apif_key():
@@ -438,4 +440,4 @@ def run_automated():
 
 if __name__ == "__main__":
     run_automated()
-      
+  
