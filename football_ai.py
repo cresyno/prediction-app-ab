@@ -1,20 +1,21 @@
-import os, io, json, time, datetime as dt, urllib.request
+import os, io, json, time, datetime as dt, urllib.request, urllib.error
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 from scipy.stats import poisson
 
-# --- THE 10 LEAGUES ---
+# --- THE 22 LEAGUES football-data.co.uk covers (results for training + upcoming fixtures) ---
 LEAGUES = {
-    "E0": "Premier League", "E1": "Championship", "E2": "League One",
-    "SP1": "La Liga", "D1": "Bundesliga", "D2": "2. Bundesliga",
-    "N1": "Eredivisie", "B1": "Belgian Pro League", 
-    "T1": "Turkish Super Lig", "SC0": "Scottish Premiership"
+    "E0": "Premier League", "E1": "Championship", "E2": "League One", "E3": "League Two", "EC": "National League",
+    "SC0": "Scottish Premiership", "SC1": "Scottish Championship", "SC2": "Scottish League One", "SC3": "Scottish League Two",
+    "D1": "Bundesliga", "D2": "2. Bundesliga", "I1": "Serie A", "I2": "Serie B",
+    "SP1": "La Liga", "SP2": "La Liga 2", "F1": "Ligue 1", "F2": "Ligue 2",
+    "N1": "Eredivisie", "B1": "Belgian Pro League", "P1": "Primeira Liga", "T1": "Turkish Super Lig", "G1": "Greek Super League",
 }
-ACTIVE = ["E0", "E1", "E2", "SP1", "D1", "D2", "N1", "B1", "T1", "SC0"]
+ACTIVE = list(LEAGUES)
 
 SEASONS_BACK = 4; XI = 0.0019; SHRINK = 2.0; MAX_GOALS = 10
-XG_WEIGHT = 0.5; CONVERSION_RATE = 0.33
+XG_WEIGHT = 0.5     # how much shots-on-target count as goals (league_check picks 0 or 0.5 per league)
 FOOTBALL_DATA_API_KEY = os.environ.get("FOOTBALL_DATA_API_KEY", "")   # set as a GitHub secret, never written here
 BASE_URL = "https://www.football-data.co.uk/mmz4281/{s}/{c}.csv"
 try: HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,13 +30,21 @@ def get(url, name, max_age_h=None, force=False):
     fresh = have and (max_age_h is None or (time.time() - os.path.getmtime(path)) < max_age_h * 3600)
     if max_age_h is not None and force: fresh = False
     if not fresh:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            raw = urllib.request.urlopen(req, timeout=30).read()
-            if len(raw) > 200:
-                with open(path, "wb") as f: f.write(raw)
-                have = True
-        except: pass
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+                raw = urllib.request.urlopen(req, timeout=30).read()
+                if len(raw) > 200:
+                    with open(path, "wb") as f: f.write(raw)
+                    have = True
+                break
+            except urllib.error.HTTPError as e:
+                if e.code == 404: break          # that season file does not exist
+                time.sleep(2)
+            except Exception:
+                time.sleep(2)
+        else:
+            print("  download failed after 3 tries: " + name + (" (using an older saved copy)" if have else ""))
     if have:
         with open(path, "rb") as f: return f.read()
     return None
@@ -57,22 +66,19 @@ def season_codes():
 def load_results(code, force=False):
     frames = []
     seasons = season_codes()
-    need = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HST", "AST"]
-    for i, s in enumerate(seasons):
+    base = ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"]
+    for i, sc in enumerate(seasons):
         age = 6 if i == 0 else None
-        raw = get(BASE_URL.format(s=s, c=code), "%s_%s.csv" % (code, s), age, force)
+        raw = get(BASE_URL.format(s=sc, c=code), "%s_%s.csv" % (code, sc), age, force)
         if raw is None: continue
         df = parse_csv(raw)
-        if not all(c in df.columns for c in need):
-            if all(c in df.columns for c in ["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG"]):
-                df["HST"], df["AST"] = df["FTHG"] / CONVERSION_RATE, df["FTAG"] / CONVERSION_RATE
-            else: continue
-        df = df[need].copy()
+        if not all(c in df.columns for c in base): continue
+        for c in ("HST", "AST"):
+            if c not in df.columns: df[c] = np.nan
+        df = df[base + ["HST", "AST"]].copy()
         df["Date"] = parse_dates(df["Date"])
-        for c in need[3:]: df[c] = pd.to_numeric(df[c], errors="coerce")
-        df["HST"] = df["HST"].fillna(df["FTHG"] / CONVERSION_RATE)
-        df["AST"] = df["AST"].fillna(df["FTAG"] / CONVERSION_RATE)
-        frames.append(df.dropna())
+        for c in ["FTHG", "FTAG", "HST", "AST"]: df[c] = pd.to_numeric(df[c], errors="coerce")
+        frames.append(df.dropna(subset=base))
     if not frames: return None
     out = pd.concat(frames).sort_values("Date").reset_index(drop=True)
     out["FTHG"], out["FTAG"] = out["FTHG"].astype(int), out["FTAG"].astype(int)
@@ -145,8 +151,14 @@ def fit_league(df):
     n = len(teams)
     hi, ai = df.HomeTeam.map(idx).to_numpy(), df.AwayTeam.map(idx).to_numpy()
     x, y = df.FTHG.to_numpy(), df.FTAG.to_numpy()
-    y_h = (x * (1 - XG_WEIGHT)) + (df.HST.to_numpy() * CONVERSION_RATE * XG_WEIGHT)
-    y_a = (y * (1 - XG_WEIGHT)) + (df.AST.to_numpy() * CONVERSION_RATE * XG_WEIGHT)
+    hst, ast = df.HST.to_numpy(dtype=float), df.AST.to_numpy(dtype=float)
+    ok = ~(np.isnan(hst) | np.isnan(ast))
+    conv = float((x[ok].sum() + y[ok].sum()) / max(1.0, hst[ok].sum() + ast[ok].sum())) if ok.sum() >= 100 else None
+    wgt = XG_WEIGHT if conv else 0.0            # no shots data -> goals only
+    y_h, y_a = x.astype(float), y.astype(float)
+    if conv:
+        y_h = np.where(ok, x * (1 - wgt) + np.nan_to_num(hst) * conv * wgt, x)
+        y_a = np.where(ok, y * (1 - wgt) + np.nan_to_num(ast) * conv * wgt, y)
     w = np.exp(-XI * np.clip((TODAY - df.Date).dt.days.to_numpy(), 0, None))
     m00, m01, m10, m11 = (x == 0) & (y == 0), (x == 0) & (y == 1), (x == 1) & (y == 0), (x == 1) & (y == 1)
 
@@ -168,8 +180,11 @@ def fit_league(df):
     
     # Calculate form for all teams in this league
     form_data = {team: get_team_form(df, team) for team in teams}
+    recent_df = df[df.Date >= TODAY - pd.Timedelta(days=400)]
+    counts = pd.concat([df.HomeTeam, df.AwayTeam]).value_counts().to_dict()
+    recent = pd.concat([recent_df.HomeTeam, recent_df.AwayTeam]).value_counts().to_dict()
     
-    return {"teams": teams, "idx": idx, "att": p[:n] - p[:n].mean(), "dfn": p[n:2 * n] - p[n:2 * n].mean(), "c0": p[2 * n], "gam": p[2 * n + 1], "rho": p[2 * n + 2], "n_matches": len(df), "form": form_data}
+    return {"teams": teams, "idx": idx, "att": p[:n] - p[:n].mean(), "dfn": p[n:2 * n] - p[n:2 * n].mean(), "c0": p[2 * n], "gam": p[2 * n + 1], "rho": p[2 * n + 2], "n_matches": len(df), "form": form_data, "counts": counts, "recent": recent, "conv": conv, "xg_weight": wgt}
 
 def analyse(model, home, away):
     i, j = model["idx"][home], model["idx"][away]
@@ -207,4 +222,4 @@ def build_all(force=False):
         if df is None or len(df) < 100: continue
         models[code] = fit_league(df)
     return models
-                                  
+    
