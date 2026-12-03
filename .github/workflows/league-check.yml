@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "0 3 1 * *"      # 1st of every month, 03:00 UTC
   workflow_dispatch:
+    inputs:
+      leagues:
+        description: "Optional: only these league codes, separated by spaces (example: AUT SWZ DNK). Leave empty to check every league."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +31,9 @@ jobs:
       - name: Install packages
         run: pip install numpy pandas scipy
       - name: Replay every league
-        run: python league_check.py
+        env:
+          LEAGUES: ${{ github.event.inputs.leagues }}
+        run: python league_check.py $LEAGUES
       - name: Save the report
         if: always()                 # keep whatever finished, even if the run timed out
         run: |
@@ -34,6 +41,7 @@ jobs:
           git config user.email "daily-bot@users.noreply.github.com"
           if [ -f league_report.json ]; then git add league_report.json; fi
           git diff --staged --quiet || git commit -m "League check"
-          git pull --rebase
+          git status --short | head -20
+          git pull --rebase --autostash
           git push
           
