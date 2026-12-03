@@ -18,7 +18,7 @@ import pandas as pd
 import football_ai as fa
 
 RUN = list(fa.ACTIVE)                       # all 22 leagues
-DAYS_AHEAD = 5
+DAYS_AHEAD = 7
 THIN_GAMES = 20                             # a team with fewer league games than this in the last ~13 months = "thin data"
 DEFAULT_WEIGHT = 0.0                        # shots weight until league_check.py has picked one for a league
 HERE = fa.HERE
@@ -218,6 +218,7 @@ def get_key():
 def api_fixtures(models, warnings, t0, t1):
     k = get_key()
     if not k:
+        warnings.append("No football-data.org API key was found (GitHub secret FOOTBALL_DATA_API_KEY). Only games in fixtures.csv are used, and that file usually lacks the weekend until late in the week, so expect few games.")
         return []
     d1, d2 = (t0 - pd.Timedelta(days=1)).strftime("%Y-%m-%d"), (t1 + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     rows, first = [], True
@@ -309,7 +310,7 @@ def run_automated():
             fx[k].update(date=r["date"], time=r["time"])          # the API has the confirmed date and time
         elif t0 <= r["date"] <= t1:
             fx[k] = r
-    print("  %d games from fixtures.csv, %d in total after adding the kick-off times API" % (n_csv, len(fx)))
+    print("  %d games from fixtures.csv, %d in total after adding the football-data.org API (key %s)" % (n_csv, len(fx), "found" if get_key() else "NOT FOUND"))
 
     out_matches = []
     for (div, h, a), r in sorted(fx.items(), key=lambda kv: (kv[1]["date"], kv[1]["time"], kv[0][0])):
@@ -358,3 +359,4 @@ def run_automated():
 
 if __name__ == "__main__":
     run_automated()
+  
