@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T05:36:18",
+ "generated": "2026-12-03T22:48:44",
  "method": "Replayed about 18 months of past games per league; the model only saw earlier games.",
  "leagues": {
   "E0": {
@@ -72,25 +72,25 @@
    "name": "League One"
   },
   "E3": {
-   "n": 715,
+   "n": 726,
    "unseen": 37,
-   "gain": 0.02,
+   "gain": 0.0206,
    "team_hi": {
-    "n": 486,
+    "n": 494,
     "said": 0.792,
-    "actual": 0.805
+    "actual": 0.804
    },
    "over15_hi": {
-    "n": 249,
+    "n": 253,
     "said": 0.781,
     "actual": 0.755
    },
    "trust": "ok",
-   "why": "Beat plain guessing on results (gain 0.020). Its 75%+ 'team scores' picks happened 80% of the time; it said 79% (486 picks).",
+   "why": "Beat plain guessing on results (gain 0.021). Its 75%+ 'team scores' picks happened 80% of the time; it said 79% (494 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.2076,
-    "0.5": 2.1932
+    "0.0": 2.2067,
+    "0.5": 2.1936
    },
    "name": "League Two"
   },
@@ -141,13 +141,13 @@
    "name": "Scottish Premiership"
   },
   "SC1": {
-   "n": 247,
+   "n": 248,
    "unseen": 10,
-   "gain": 0.0201,
+   "gain": 0.021,
    "team_hi": {
-    "n": 148,
+    "n": 149,
     "said": 0.802,
-    "actual": 0.75
+    "actual": 0.752
    },
    "over15_hi": {
     "n": 85,
@@ -155,11 +155,11 @@
     "actual": 0.682
    },
    "trust": "weak",
-   "why": "Its 75%+ 'team scores' picks happened 75% of the time but it said 80% (148 picks).",
+   "why": "Its 75%+ 'team scores' picks happened 75% of the time but it said 80% (149 picks).",
    "xg_weight": 0.5,
    "compare": {
-    "0.0": 2.3375,
-    "0.5": 2.3105
+    "0.0": 2.3374,
+    "0.5": 2.3106
    },
    "name": "Scottish Championship"
   },
@@ -507,6 +507,314 @@
     "0.5": 2.0663
    },
    "name": "Greek Super League"
+  },
+  "AUT": {
+   "n": 276,
+   "unseen": 0,
+   "gain": 0.0082,
+   "team_hi": {
+    "n": 207,
+    "said": 0.814,
+    "actual": 0.807
+   },
+   "over15_hi": {
+    "n": 165,
+    "said": 0.789,
+    "actual": 0.794
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.008). Its 75%+ 'team scores' picks happened 81% of the time; it said 81% (207 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.1217
+   },
+   "name": "Austrian Bundesliga"
+  },
+  "SWZ": {
+   "n": 314,
+   "unseen": 4,
+   "gain": 0.0275,
+   "team_hi": {
+    "n": 391,
+    "said": 0.824,
+    "actual": 0.849
+   },
+   "over15_hi": {
+    "n": 283,
+    "said": 0.823,
+    "actual": 0.852
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.028). Its 75%+ 'team scores' picks happened 85% of the time; it said 82% (391 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 1.9493
+   },
+   "name": "Swiss Super League"
+  },
+  "DNK": {
+   "n": 281,
+   "unseen": 7,
+   "gain": 0.0417,
+   "team_hi": {
+    "n": 354,
+    "said": 0.825,
+    "actual": 0.805
+   },
+   "over15_hi": {
+    "n": 263,
+    "said": 0.826,
+    "actual": 0.814
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.042). Its 75%+ 'team scores' picks happened 80% of the time; it said 82% (354 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.042
+   },
+   "name": "Danish Superliga"
+  },
+  "POL": {
+   "n": 425,
+   "unseen": 23,
+   "gain": 0.0047,
+   "team_hi": {
+    "n": 369,
+    "said": 0.812,
+    "actual": 0.821
+   },
+   "over15_hi": {
+    "n": 231,
+    "said": 0.811,
+    "actual": 0.801
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.005). Its 75%+ 'team scores' picks happened 82% of the time; it said 81% (369 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.1345
+   },
+   "name": "Polish Ekstraklasa"
+  },
+  "ROU": {
+   "n": 444,
+   "unseen": 13,
+   "gain": 0.0328,
+   "team_hi": {
+    "n": 269,
+    "said": 0.816,
+    "actual": 0.829
+   },
+   "over15_hi": {
+    "n": 141,
+    "said": 0.796,
+    "actual": 0.745
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.033). Its 75%+ 'team scores' picks happened 83% of the time; it said 82% (269 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.2138
+   },
+   "name": "Romanian Liga 1"
+  },
+  "NOR": {
+   "n": 382,
+   "unseen": 4,
+   "gain": 0.0846,
+   "team_hi": {
+    "n": 412,
+    "said": 0.831,
+    "actual": 0.867
+   },
+   "over15_hi": {
+    "n": 280,
+    "said": 0.824,
+    "actual": 0.864
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.085). Its 75%+ 'team scores' picks happened 87% of the time; it said 83% (412 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 1.8639
+   },
+   "name": "Norwegian Eliteserien"
+  },
+  "SWE": {
+   "n": 380,
+   "unseen": 2,
+   "gain": 0.0335,
+   "team_hi": {
+    "n": 362,
+    "said": 0.824,
+    "actual": 0.807
+   },
+   "over15_hi": {
+    "n": 224,
+    "said": 0.811,
+    "actual": 0.777
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.034). Its 75%+ 'team scores' picks happened 81% of the time; it said 82% (362 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.1449
+   },
+   "name": "Swedish Allsvenskan"
+  },
+  "FIN": {
+   "n": 294,
+   "unseen": 4,
+   "gain": 0.0464,
+   "team_hi": {
+    "n": 312,
+    "said": 0.82,
+    "actual": 0.821
+   },
+   "over15_hi": {
+    "n": 212,
+    "said": 0.81,
+    "actual": 0.788
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.046). Its 75%+ 'team scores' picks happened 82% of the time; it said 82% (312 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.0813
+   },
+   "name": "Finnish Veikkausliiga"
+  },
+  "IRL": {
+   "n": 269,
+   "unseen": 0,
+   "gain": 0.0381,
+   "team_hi": {
+    "n": 159,
+    "said": 0.804,
+    "actual": 0.836
+   },
+   "over15_hi": {
+    "n": 79,
+    "said": 0.779,
+    "actual": 0.785
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.038). Its 75%+ 'team scores' picks happened 84% of the time; it said 80% (159 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.18
+   },
+   "name": "Irish Premier Division"
+  },
+  "BRA": {
+   "n": 634,
+   "unseen": 7,
+   "gain": 0.0412,
+   "team_hi": {
+    "n": 428,
+    "said": 0.812,
+    "actual": 0.829
+   },
+   "over15_hi": {
+    "n": 179,
+    "said": 0.788,
+    "actual": 0.793
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.041). Its 75%+ 'team scores' picks happened 83% of the time; it said 81% (428 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.1213
+   },
+   "name": "Brazil Serie A"
+  },
+  "ARG": {
+   "n": 747,
+   "unseen": 14,
+   "gain": 0.0193,
+   "team_hi": {
+    "n": 157,
+    "said": 0.792,
+    "actual": 0.783
+   },
+   "over15_hi": {
+    "n": 16,
+    "said": 0.78,
+    "actual": 0.312
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.019). Its 75%+ 'team scores' picks happened 78% of the time; it said 79% (157 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.3695
+   },
+   "name": "Argentina Liga"
+  },
+  "MEX": {
+   "n": 492,
+   "unseen": 5,
+   "gain": 0.0448,
+   "team_hi": {
+    "n": 463,
+    "said": 0.824,
+    "actual": 0.793
+   },
+   "over15_hi": {
+    "n": 342,
+    "said": 0.804,
+    "actual": 0.778
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.045). Its 75%+ 'team scores' picks happened 79% of the time; it said 82% (463 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.1081
+   },
+   "name": "Mexico Liga MX"
+  },
+  "USA": {
+   "n": 820,
+   "unseen": 0,
+   "gain": 0.0193,
+   "team_hi": {
+    "n": 1000,
+    "said": 0.819,
+    "actual": 0.843
+   },
+   "over15_hi": {
+    "n": 703,
+    "said": 0.821,
+    "actual": 0.835
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.019). Its 75%+ 'team scores' picks happened 84% of the time; it said 82% (1000 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 1.9954
+   },
+   "name": "MLS"
+  },
+  "JPN": {
+   "n": 349,
+   "unseen": 9,
+   "gain": 0.039,
+   "team_hi": {
+    "n": 211,
+    "said": 0.801,
+    "actual": 0.801
+   },
+   "over15_hi": {
+    "n": 87,
+    "said": 0.798,
+    "actual": 0.828
+   },
+   "trust": "ok",
+   "why": "Beat plain guessing on results (gain 0.039). Its 75%+ 'team scores' picks happened 80% of the time; it said 80% (211 picks).",
+   "xg_weight": 0.0,
+   "compare": {
+    "0.0": 2.2141
+   },
+   "name": "Japan J1 League"
   }
  }
 }
