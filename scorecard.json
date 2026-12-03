@@ -1,109 +1,109 @@
 {
- "generated": "2026-12-03T05:53:04",
- "graded": 57,
- "pending": 110,
+ "generated": "2026-12-03T23:04:54",
+ "graded": 68,
+ "pending": 99,
  "missing": 0,
  "from": "2026-11-28",
- "to": "2026-11-30",
+ "to": "2026-12-02",
  "markets": [
   {
-   "n": 57,
-   "said": 0.422,
-   "actual": 0.333,
+   "n": 68,
+   "said": 0.426,
+   "actual": 0.382,
    "name": "Home win"
   },
   {
-   "n": 57,
+   "n": 68,
    "said": 0.246,
-   "actual": 0.246,
+   "actual": 0.25,
    "name": "Draw"
   },
   {
-   "n": 57,
-   "said": 0.332,
-   "actual": 0.421,
+   "n": 68,
+   "said": 0.328,
+   "actual": 0.368,
    "name": "Away win"
   },
   {
-   "n": 57,
+   "n": 68,
    "said": 0.937,
-   "actual": 0.93,
+   "actual": 0.926,
    "name": "Over 0.5 goals"
   },
   {
-   "n": 57,
-   "said": 0.782,
-   "actual": 0.754,
+   "n": 68,
+   "said": 0.784,
+   "actual": 0.779,
    "name": "Over 1.5 goals"
   },
   {
-   "n": 57,
-   "said": 0.549,
-   "actual": 0.614,
+   "n": 68,
+   "said": 0.551,
+   "actual": 0.603,
    "name": "Over 2.5 goals"
   },
   {
-   "n": 57,
-   "said": 0.563,
-   "actual": 0.544,
+   "n": 68,
+   "said": 0.565,
+   "actual": 0.559,
    "name": "Both teams score"
   },
   {
-   "n": 57,
-   "said": 0.774,
-   "actual": 0.789,
+   "n": 68,
+   "said": 0.777,
+   "actual": 0.794,
    "name": "Home team scores 1+"
   },
   {
-   "n": 57,
-   "said": 0.726,
-   "actual": 0.684,
+   "n": 68,
+   "said": 0.725,
+   "actual": 0.691,
    "name": "Away team scores 1+"
   }
  ],
  "buckets": [
   {
-   "n": 176,
-   "said": 0.322,
-   "actual": 0.33,
+   "n": 206,
+   "said": 0.318,
+   "actual": 0.316,
    "label": "under 50%"
   },
   {
-   "n": 69,
-   "said": 0.546,
-   "actual": 0.58,
+   "n": 84,
+   "said": 0.545,
+   "actual": 0.595,
    "label": "50-60%"
   },
   {
-   "n": 73,
+   "n": 90,
    "said": 0.646,
-   "actual": 0.589,
+   "actual": 0.622,
    "label": "60-70%"
   },
   {
-   "n": 81,
+   "n": 95,
    "said": 0.752,
-   "actual": 0.765,
+   "actual": 0.747,
    "label": "70-80%"
   },
   {
-   "n": 54,
-   "said": 0.84,
-   "actual": 0.833,
+   "n": 67,
+   "said": 0.842,
+   "actual": 0.866,
    "label": "80-90%"
   },
   {
-   "n": 60,
-   "said": 0.937,
-   "actual": 0.917,
+   "n": 70,
+   "said": 0.938,
+   "actual": 0.914,
    "label": "90%+"
   }
  ],
  "team_hi": {
   "p80": {
-   "n": 32,
-   "said": 0.85,
-   "actual": 0.812
+   "n": 39,
+   "said": 0.851,
+   "actual": 0.846
   },
   "p90": {
    "n": 4,
@@ -113,63 +113,77 @@
  },
  "by_league": [
   {
+   "n": 36,
+   "said": 0.746,
+   "actual": 0.778,
+   "name": "Premier League",
+   "games": 18
+  },
+  {
    "n": 20,
    "said": 0.733,
    "actual": 0.6,
    "name": "Championship",
+   "games": 10
+  },
+  {
+   "n": 20,
+   "said": 0.735,
+   "actual": 0.8,
+   "name": "La Liga",
    "games": 10
   }
  ],
  "accas_any": [
   {
    "legs": 2,
-   "days": 3,
-   "won": 2,
-   "said": 0.917,
-   "actual": 0.667,
-   "breakeven": 1.5
+   "days": 4,
+   "won": 3,
+   "said": 0.919,
+   "actual": 0.75,
+   "breakeven": 1.33
   },
   {
    "legs": 3,
-   "days": 3,
-   "won": 1,
-   "said": 0.857,
-   "actual": 0.333,
-   "breakeven": 3.0
+   "days": 4,
+   "won": 2,
+   "said": 0.864,
+   "actual": 0.5,
+   "breakeven": 2.0
   },
   {
    "legs": 5,
-   "days": 2,
+   "days": 3,
    "won": 1,
-   "said": 0.833,
-   "actual": 0.5,
-   "breakeven": 2.0
+   "said": 0.818,
+   "actual": 0.333,
+   "breakeven": 3.0
   }
  ],
  "accas_team": [
   {
    "legs": 2,
-   "days": 3,
-   "won": 1,
-   "said": 0.767,
-   "actual": 0.333,
-   "breakeven": 3.0
+   "days": 4,
+   "won": 2,
+   "said": 0.768,
+   "actual": 0.5,
+   "breakeven": 2.0
   },
   {
    "legs": 3,
-   "days": 3,
-   "won": 0,
-   "said": 0.636,
-   "actual": 0.0,
-   "breakeven": null
+   "days": 4,
+   "won": 1,
+   "said": 0.643,
+   "actual": 0.25,
+   "breakeven": 4.0
   },
   {
    "legs": 5,
-   "days": 2,
-   "won": 0,
-   "said": 0.553,
-   "actual": 0.0,
-   "breakeven": null
+   "days": 3,
+   "won": 1,
+   "said": 0.527,
+   "actual": 0.333,
+   "breakeven": 3.0
   }
  ]
 }
