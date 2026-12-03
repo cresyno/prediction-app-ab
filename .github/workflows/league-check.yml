@@ -1,0 +1,38 @@
+name: League check
+
+# Replays the AI on the last 18 months of each league and writes league_report.json.
+# Run it once by hand now (Actions tab > League check > Run workflow). It then repeats monthly.
+on:
+  schedule:
+    - cron: "0 3 1 * *"      # 1st of every month, 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install numpy pandas scipy
+      - name: Replay every league
+        run: python league_check.py
+      - name: Save the report
+        if: always()                 # keep whatever finished, even if the run timed out
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          if [ -f league_report.json ]; then git add league_report.json; fi
+          git diff --staged --quiet || git commit -m "League check"
+          git pull --rebase
+          git push

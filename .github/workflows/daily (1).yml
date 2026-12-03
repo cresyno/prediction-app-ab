@@ -1,0 +1,42 @@
+name: Daily predictions
+
+on:
+  schedule:
+    - cron: "0 5 * * *"      # 05:00 UTC = 06:00 Nigerian time
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes          # daily run and league check never write at the same time
+  cancel-in-progress: false
+
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install numpy pandas scipy
+      - name: Build predictions
+        env:
+          FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
+        run: python daily_run.py
+      - name: Grade past predictions
+        continue-on-error: true      # a grading problem must never block today's predictions
+        run: python grade.py
+      - name: Save results to the repo
+        run: |
+          git config user.name "daily-bot"
+          git config user.email "daily-bot@users.noreply.github.com"
+          for f in predictions.json predictions_log.csv scorecard.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --staged --quiet || git commit -m "Daily predictions"
+          git pull --rebase
+          git push
