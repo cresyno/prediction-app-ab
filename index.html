@@ -114,8 +114,8 @@ h1.dt .tn{display:flex;padding:2px 0}
 h1.dt .dot{width:12px;height:12px}
 .xg{margin:0 0 4px;color:var(--ink-2);font-size:14px}
 .xg b{color:var(--ink);font-weight:600}
-.howto{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
-.howto b{color:var(--ink);font-weight:600}
+.howto,.note{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:var(--surface-2);font-size:14px;color:var(--ink-2)}
+.howto b,.note b{color:var(--ink);font-weight:600}
 .scoring{display:grid;grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
 @media (min-width:560px){.scoring{grid-template-columns:1fr 1fr}}
 .tcard{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
@@ -194,6 +194,17 @@ h1.dt .dot{width:12px;height:12px}
 .banner details{margin-top:4px}
 .banner summary{cursor:pointer;font-weight:600;min-height:32px}
 #csv{margin-top:10px;min-height:120px}
+
+.meta{flex-wrap:wrap;gap:4px 10px}
+.mleague{display:inline-flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.meta .badge{font-size:11px;padding:1px 7px}
+.warnbox{border-left:3px solid var(--warn)}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+.tbl th{padding:6px 4px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;text-align:left;color:var(--ink-2)}
+.tbl td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.tbl .n{text-align:right;font-variant-numeric:tabular-nums}
+.panel details{margin:8px 0}
+.panel details>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
@@ -283,6 +294,11 @@ h1.dt .dot{width:12px;height:12px}
     if (sec.indexOf('Correct score') === 0) return 'cs';
     return 'other';
   }
+  function lTrust(m) { var L = S.lrep && S.lrep.leagues && S.lrep.leagues[m.div]; return L ? L.trust : 'unchecked'; }
+  function lWhy(m) { var L = S.lrep && S.lrep.leagues && S.lrep.leagues[m.div]; return L && L.why ? L.why : ''; }
+  function lBadge(m) { var t = lTrust(m); return t === 'ok' ? '<span class="badge best">League checked</span>' : t === 'weak' ? '<span class="badge weak">League weak</span>' : '<span class="badge untested">Unchecked</span>'; }
+  function thinBadge(m) { return (m.thinH || m.thinA) ? '<span class="badge weak">Thin data</span>' : ''; }
+  function isCand(m) { var a = m.markets[m.home + ' goals'], b = m.markets[m.away + ' goals']; return !!((a && +a['Over 0.5'] >= 0.8) || (b && +b['Over 0.5'] >= 0.8)); }
   function secTitle(sec, kind) {
     if (kind === 'result') return 'Match result';
     if (kind === 'totals') return 'Total goals';
@@ -299,19 +315,23 @@ h1.dt .dot{width:12px;height:12px}
 
   /* ---------- the bet check (pure maths, no opinions hidden) ---------- */
   function parseOdds(v) { var x = num(v); return x !== null && x >= 1.01 && x <= 1000 ? x : null; }
-  function verdict(kind, label, p, o) {
-    var ev = p * o - 1, cev = ev / 2;           /* cautious edge: the bookmaker gets half the vote */
+  function verdict(kind, label, p, o, ctx) {
+    var ev = p * o - 1, cev = ev / 2; ctx = ctx || {};    /* cautious edge: the bookmaker gets half the vote */
     if (ev <= 0) return { code: 'skip', text: 'No edge. Skip it.' };
     if (kind === 'team' && label === 'Over 0.5' && p >= 0.8) {
-      if (cev >= 0.05) return { code: 'test', text: 'Worth a small test stake.' };
-      return { code: 'thin', text: 'Edge too thin. Skip it, or track it on paper.' };
+      if (cev < 0.05) return { code: 'thin', text: 'Edge too thin. Skip it, or track it on paper.' };
+      if (ctx.thin) return { code: 'paper', text: 'One of the teams has thin data: paper only.' };
+      if (ctx.trust === 'weak') return { code: 'paper', text: 'This league did not pass the check: paper only.' };
+      if (ctx.trust !== 'ok') return { code: 'paper', text: 'This league has not been checked yet: paper only.' };
+      return { code: 'test', text: 'Worth a small test stake.' };
     }
     return { code: 'paper', text: 'Paper only: this market has not shown it can beat bookmaker odds.' };
   }
+  function rowCtx(row) { return { trust: row.dataset.trust, thin: row.dataset.thin === '1' }; }
   function fmtN(x) { return x >= 10 ? String(Math.round(x)) : String(Math.round(x * 10) / 10); }
 
   /* ---------- state ---------- */
-  var S = { data: null, demo: false, src: '', league: 'All', day: 'All', panel: null, scroll: null,
+  var S = { data: null, demo: false, src: '', league: 'All', day: 'All', cand: 'all', score: null, lrep: null, panel: null, scroll: null,
     bets: jget('fai-bets', []), cfg: jget('fai-cfg', {}), betF: 'all', csv: false, delAll: false };
   if (!Array.isArray(S.bets)) S.bets = [];
   if (!S.cfg || typeof S.cfg !== 'object') S.cfg = {};
@@ -360,7 +380,7 @@ h1.dt .dot{width:12px;height:12px}
       if (!m || !m.home || !m.away || !res) return;
       var v = Object.keys(res).map(function (k) { return +res[k]; });
       if (v.length !== 3 || v.some(function (x) { return !isFinite(x); })) return;
-      out.push({ home: String(m.home), away: String(m.away), league: String(m.league || ''), date: String(m.date || ''), time: String(m.time || ''),
+      out.push({ home: String(m.home), away: String(m.away), league: String(m.league || ''), div: String(m.div || ''), thinH: !!m.thin_home, thinA: !!m.thin_away, date: String(m.date || ''), time: String(m.time || ''),
         xgH: +m.xg_home, xgA: +m.xg_away, markets: m.markets, p: v, formH: m.form_home || null, formA: m.form_away || null });
     });
     if (!out.length) throw new Error('No usable matches found in this file.');
@@ -376,7 +396,7 @@ h1.dt .dot{width:12px;height:12px}
     }) };
   }
   function setData(raw, src, demo, persist) {
-    S.data = normalize(raw); S.demo = !!demo; S.src = src; S.league = 'All'; S.day = 'All';
+    S.data = normalize(raw); S.demo = !!demo; S.src = src; S.league = 'All'; S.day = 'All'; S.cand = 'all';
     if (persist) { lsSet('fai-data', JSON.stringify(raw)); lsSet('fai-src', src); }
   }
   function loadText(text, src) {
@@ -419,7 +439,7 @@ h1.dt .dot{width:12px;height:12px}
     }
     var xg = (isFinite(m.xgH) && isFinite(m.xgA)) ? 'Expected goals ' + m.xgH.toFixed(1) + ' – ' + m.xgA.toFixed(1) : '';
     return '<a class="card" href="#m-' + m.id + '" data-card="1">' +
-      '<div class="meta"><span>' + esc(m.league) + '</span><span>' + esc(m.time) + '</span></div>' +
+      '<div class="meta"><span class="mleague">' + esc(m.league) + lBadge(m) + thinBadge(m) + '</span><span>' + esc(m.time) + '</span></div>' +
       '<div class="trow"><span class="tn"><i class="dot h"></i><span class="tname">' + esc(m.home) + '</span></span><span class="tpct">' + fmtPct(p[0]) + '<small>%</small></span></div>' +
       '<div class="trow"><span class="tn"><i class="dot a"></i><span class="tname">' + esc(m.away) + '</span></span><span class="tpct">' + fmtPct(p[2]) + '<small>%</small></span></div>' +
       '<div class="bar" role="img" aria-label="' + esc(m.home) + ' ' + fmtPct(p[0]) + ' percent, draw ' + fmtPct(p[1]) + ' percent, ' + esc(m.away) + ' ' + fmtPct(p[2]) + ' percent">' +
@@ -434,10 +454,11 @@ h1.dt .dot{width:12px;height:12px}
     var days = pool.map(function (m) { return m.date; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     if (S.league !== 'All' && leagues.indexOf(S.league) < 0) S.league = 'All';
     if (S.day !== 'All' && days.indexOf(S.day) < 0) S.day = 'All';
-    var list = pool.filter(function (m) { return (S.league === 'All' || m.league === S.league) && (S.day === 'All' || m.date === S.day); });
-    var html = statusHtml(pool.length, past);
+    var list = pool.filter(function (m) { return (S.league === 'All' || m.league === S.league) && (S.day === 'All' || m.date === S.day) && (S.cand === 'all' || isCand(m)); });
+    var html = statusHtml(list.length, past);
     if (leagues.length > 1) html += chipsHtml('league', ['All'].concat(leagues), S.league, function (v) { return v === 'All' ? 'All leagues' : v; }, 'Filter by league');
     if (days.length > 1) html += chipsHtml('day', ['All'].concat(days), S.day, function (v) { return v === 'All' ? 'All days' : dayLabel(v); }, 'Filter by day');
+    html += chipsHtml('cand', ['all', 'cand'], S.cand, function (v) { return v === 'all' ? 'All games' : '80%+ to score'; }, 'Filter by pick type');
     if (!list.length) html += '<p class="empty">No matches for this filter.</p>';
     var last = null;
     list.forEach(function (m) {
@@ -492,7 +513,7 @@ h1.dt .dot{width:12px;height:12px}
   }
   function rowHtml(m, sec, kind, label, p, n, saved) {
     var key = sec + '|' + label, val = saved[key] || '';
-    return '<li class="row" data-p="' + p + '" data-kind="' + kind + '" data-label="' + esc(label) + '" data-sec="' + esc(secTitle(sec, kind)) + '">' +
+    return '<li class="row" data-trust="' + lTrust(m) + '" data-thin="' + ((m.thinH || m.thinA) ? 1 : 0) + '" data-p="' + p + '" data-kind="' + kind + '" data-label="' + esc(label) + '" data-sec="' + esc(secTitle(sec, kind)) + '">' +
       '<div class="r-top"><span class="r-label">' + esc(label) + '</span><span class="r-p">' + fmtPct(p) + '<small>%</small></span></div>' +
       '<div class="meter" role="img" aria-label="' + esc(label) + ': ' + fmtPct(p) + ' percent"><i class="' + tone(kind, sec, label, m) + '" style="width:' + Math.max(1, Math.min(100, p * 100)).toFixed(1) + '%"></i></div>' +
       '<div class="r-bot"><span class="fair">Fair odds <b>' + fmtOdds(p) + '</b></span>' +
@@ -512,12 +533,16 @@ h1.dt .dot{width:12px;height:12px}
         '<p class="s-note">' + esc(t.note) + '</p><ul class="rows">' + rows + '</ul></details>';
     }).join('');
     var xg = (isFinite(m.xgH) && isFinite(m.xgA)) ? '<p class="xg">Expected goals <b>' + m.xgH.toFixed(2) + '</b> – <b>' + m.xgA.toFixed(2) + '</b></p>' : '';
-    var newModel = S.data.schema === 'new' ? ' This file comes from the newer model, which has not been backtested.' : '';
+    var notes = '';
+    if (m.thinH || m.thinA) notes += '<p class="note warnbox"><b>Thin data.</b> ' + esc([m.thinH ? m.home : '', m.thinA ? m.away : ''].filter(Boolean).join(' and ')) + ' ' + ((m.thinH && m.thinA) ? 'have' : 'has') + ' few recent games in this league (new to it?), so the ratings are shaky. Treat every number here as rough.</p>';
+    if (lTrust(m) === 'weak') notes += '<p class="note warnbox"><b>League did not pass the check.</b> ' + esc(lWhy(m)) + '</p>';
+    else if (lTrust(m) !== 'ok') notes += '<p class="note warnbox"><b>League not checked yet.</b> The AI has not been replayed on past games in this league, so its numbers here are unproven.</p>';
+    var newModel = S.data.schema === 'new' ? (S.lrep ? ' This file comes from the newer model. The league badge on each game says whether that league passed the past-games check.' : ' This file comes from the newer model, and the league check has not been run yet, so its numbers are unproven.') : '';
     $('#view').innerHTML = '<a class="back" href="#matches">← All matches</a>' +
       '<p class="kick">' + esc(m.league) + ' · ' + esc(dayLabel(m.date)) + (m.time ? ' · ' + esc(m.time) : '') + '</p>' +
       '<h1 class="dt"><span class="tn"><i class="dot h"></i>' + esc(m.home) + '</span><span class="tn"><i class="dot a"></i>' + esc(m.away) + '</span></h1>' + xg +
       '<p class="howto"><b>Fair odds</b> = 100 ÷ chance. Type SportyBet\'s odds into a row. The page shows the break-even rate, the edge, and whether it thinks the bet deserves any money. Most rows will say skip, and that is the honest answer most of the time.' + newModel + '</p>' +
-      formHtml(m) + '<div class="scoring">' + teamCard(m, m.home, 'home') + teamCard(m, m.away, 'away') + '</div>' + secs;
+      notes + formHtml(m) + '<div class="scoring">' + teamCard(m, m.home, 'home') + teamCard(m, m.away, 'away') + '</div>' + secs;
     $('#panel').hidden = true;
     document.querySelectorAll('#view input.odds').forEach(function (inp) { if (inp.value) updateRow(inp, false); });
   }
@@ -527,7 +552,7 @@ h1.dt .dot{width:12px;height:12px}
     var o = parseOdds(inp.value), p = +row.dataset.p, kind = row.dataset.kind, label = row.dataset.label;
     if (save) { var m = currentMatch(); if (m) saveOdd(m.key, inp.dataset.k, inp.value.trim()); }
     if (o === null) { res.hidden = true; note.hidden = true; btn.hidden = true; slot.innerHTML = ''; return; }
-    var ev = p * o - 1, v = verdict(kind, label, p, o), be = 1 / o, wins = 1 / (o - 1);
+    var ev = p * o - 1, v = verdict(kind, label, p, o, rowCtx(row)), be = 1 / o, wins = 1 / (o - 1);
     res.hidden = false; res.className = 'res' + (ev > 0 ? ' up' : ''); res.textContent = pctTxt(ev) + (ev > 0 ? ' model edge' : ' · no edge');
     var back = o >= 2 ? 'One win repays <b>' + fmtN(o - 1) + '</b> ' + (Math.abs(o - 2) < 0.05 ? 'loss' : 'losses') + '.'
       : 'After one loss it takes <b>' + fmtN(wins) + '</b> ' + (Math.abs(wins - 1) < 0.05 ? 'win' : 'wins') + ' to get back to even.';
@@ -546,7 +571,7 @@ h1.dt .dot{width:12px;height:12px}
     var slot = row.querySelector('.lf-slot');
     if (slot.innerHTML) { slot.innerHTML = ''; return; }
     var o = parseOdds(row.querySelector('input.odds').value); if (o === null) return;
-    var p = +row.dataset.p, v = verdict(row.dataset.kind, row.dataset.label, p, o), s = suggestStake(p, o);
+    var p = +row.dataset.p, v = verdict(row.dataset.kind, row.dataset.label, p, o, rowCtx(row)), s = suggestStake(p, o);
     var def = (v.code === 'test' && s) ? String(Math.max(1, Math.round(s))) : '';
     slot.innerHTML = '<div class="lf"><div class="lf-row"><input class="stake" type="text" inputmode="decimal" autocomplete="off" placeholder="Stake ₦" aria-label="Stake in naira" value="' + def + '">' +
       '<div class="seg" role="group" aria-label="Bet type"><button type="button" data-act="mode" data-v="paper" aria-pressed="true">Paper</button><button type="button" data-act="mode" data-v="real" aria-pressed="false">Real</button></div>' +
@@ -556,7 +581,7 @@ h1.dt .dot{width:12px;height:12px}
   function betWarnings(row, o, stake, mode) {
     var out = [];
     if (mode !== 'real') return out;
-    var v = verdict(row.dataset.kind, row.dataset.label, +row.dataset.p, o), bank = num(S.cfg.bank), lim = num(S.cfg.daily);
+    var v = verdict(row.dataset.kind, row.dataset.label, +row.dataset.p, o, rowCtx(row)), bank = num(S.cfg.bank), lim = num(S.cfg.daily);
     if (v.code !== 'test') out.push('The page sees no real-money case for this bet.');
     if (bank > 0) { var cap = bank * cfgNum('maxpct', 2) / 100; if (stake > cap + 0.005) out.push('That is above your max stake of ' + money(cap) + '.'); }
     if (lim > 0 && todayRealStake() + stake > lim) out.push('It takes today\'s real stakes over your daily limit of ' + money(lim) + '.');
@@ -632,6 +657,46 @@ h1.dt .dot{width:12px;height:12px}
     return h + '</section>';
   }
 
+  /* ---------- live scorecard + league check ---------- */
+  function tbl(head, rows) {
+    return '<table class="tbl"><thead><tr>' + head.map(function (x, i) { return '<th scope="col"' + (i ? ' class="n"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return (i ? '<td class="n">' : '<td>') + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  var pc = function (x) { return x === null || x === undefined ? '–' : Math.round(x * 100) + '%'; };
+  function scoreHtml() {
+    var s = S.score; if (!s) return '';
+    var h = '<h3>Live scorecard</h3>';
+    if (!s.graded) return h + '<p class="hint">No games graded yet' + (s.pending ? ' (' + s.pending + ' waiting for results)' : '') + '. This fills in by itself after the first games finish.</p>';
+    h += '<p>Real games the AI predicted <b>before</b> kick-off: <b>' + s.graded + '</b> graded (' + esc(s.from) + ' to ' + esc(s.to) + ')' + (s.pending ? ', ' + s.pending + ' still waiting' : '') + (s.missing ? ', ' + s.missing + ' with no result found' : '') + '.</p>';
+    if (s.graded < 100) h += '<p class="hint">Under 100 games, luck swings these numbers a lot. Read them as a rough guide only.</p>';
+    h += tbl(['Pick', 'Games', 'AI said', 'Happened'], (s.markets || []).map(function (x) { return [esc(x.name), x.n, pc(x.said), pc(x.actual)]; }));
+    h += '<p class="hint">If "Happened" is clearly lower than "AI said" on a row, the AI is over-confident there.</p>';
+    if (s.team_hi && s.team_hi.p80 && s.team_hi.p80.n) {
+      h += '<p><b>When the AI was very sure a team scores:</b> 80%+ sure, ' + s.team_hi.p80.n + ' picks, it happened <b>' + pc(s.team_hi.p80.actual) + '</b> of the time (said ' + pc(s.team_hi.p80.said) + ').' +
+        (s.team_hi.p90 && s.team_hi.p90.n ? ' 90%+ sure, ' + s.team_hi.p90.n + ' picks, <b>' + pc(s.team_hi.p90.actual) + '</b> (said ' + pc(s.team_hi.p90.said) + ').' : '') + '</p>';
+    }
+    [['accas_any', 'Accumulators of the AI\'s safest pick in each game'], ['accas_team', 'Accumulators of its safest "team scores 1+" picks']].forEach(function (a) {
+      var rows = (s[a[0]] || []);
+      if (!rows.length) return;
+      h += '<h3>' + a[1] + '</h3>' + tbl(['Legs', 'Days', 'Won', 'AI said', 'Break-even odds'], rows.map(function (x) {
+        return [x.legs, x.days, x.won + ' (' + pc(x.actual) + ')', pc(x.said), x.breakeven === null ? '–' : x.breakeven + '+']; }));
+    });
+    if ((s.accas_any || []).length || (s.accas_team || []).length) h += '<p class="hint">Each day, the safest picks from different games combined into one accumulator. "Break-even odds" = 1 ÷ how often it won. Compare with what SportyBet really pays for the same legs: if it pays less, that accumulator loses money over time.</p>';
+    if (s.by_league && s.by_league.length) h += '<h3>By league</h3>' + tbl(['League', 'Scoring picks', 'AI said', 'Happened'], s.by_league.map(function (x) { return [esc(x.name), x.n, pc(x.said), pc(x.actual)]; }));
+    return h;
+  }
+  function leagueHtml() {
+    var r = S.lrep; if (!r || !r.leagues) return '';
+    var order = { ok: 0, weak: 1, unchecked: 2 }, codes = Object.keys(r.leagues), cnt = { ok: 0, weak: 0, unchecked: 0 };
+    codes.forEach(function (c) { cnt[r.leagues[c].trust] = (cnt[r.leagues[c].trust] || 0) + 1; });
+    codes.sort(function (a, b) { return (order[r.leagues[a].trust] - order[r.leagues[b].trust]) || String(r.leagues[a].name).localeCompare(String(r.leagues[b].name)); });
+    var lab = { ok: ['best', 'Checked'], weak: ['weak', 'Weak'], unchecked: ['untested', 'Unchecked'] };
+    return '<h3>League check</h3><p>' + esc(r.method || '') + ' Updated ' + esc(fmtGen(r.generated)) + '.</p>' +
+      '<details><summary>' + cnt.ok + ' checked, ' + cnt.weak + ' weak, ' + cnt.unchecked + ' unchecked. Tap to see why.</summary><ul class="trust">' +
+      codes.map(function (c) { var v = r.leagues[c], l = lab[v.trust] || lab.unchecked;
+        return '<li><div class="h">' + esc(v.name || c) + ' <span class="badge ' + l[0] + '">' + l[1] + '</span></div><p>' + esc(v.why || '') + (v.n ? ' (' + v.n + ' games replayed)' : '') + '</p></li>'; }).join('') + '</ul></details>';
+  }
+
   /* ---------- panels ---------- */
   function renderPanel() {
     var el = $('#panel'), p = S.panel;
@@ -651,9 +716,9 @@ h1.dt .dot{width:12px;height:12px}
       el.innerHTML = betsPanel();
     } else {
       var order = ['team', 'result', 'dnb', 'dc', 'totals', 'btts', 'hcap', 'cs'];
-      var nm = (S.data && S.data.schema === 'new') ? '<p class="banner"><b>Newer model.</b> Your file comes from the newer model (more leagues, shots-based). The results below are for the original model on the Premier League and La Liga. The newer one is untested, so treat it as untested until your own bets and predictions_log.csv say otherwise.</p>' : '';
+      var nm = (S.data && S.data.schema === 'new') ? '<p class="banner"><b>Newer model.</b> Your file comes from the newer model (more leagues, shots-based). Its proof is the league check and the live scorecard below. Until a league shows Checked and the scorecard has 100+ games, treat its numbers as unproven. The older backtest at the bottom was for the original model on the Premier League and La Liga.</p>' : '';
       el.innerHTML = '<section class="panel" aria-labelledby="ph"><h2 id="ph">How far to trust this</h2>' + nm +
-        '<p>The original model was replayed on 1,743 past matches from the Premier League and La Liga (the last three seasons, to November 2026). For each match it saw only earlier games.</p>' +
+        scoreHtml() + leagueHtml() + '<h3>The original backtest</h3><p>The original model was replayed on 1,743 past matches from the Premier League and La Liga (the last three seasons, to November 2026). For each match it saw only earlier games.</p>' +
         '<ul class="trust">' + order.map(function (k) { var t = TRUST[k]; return '<li><div class="h">' + esc(t.name) + ' <span class="badge ' + t.lvl + '">' + t.badge + '</span></div><p>' + esc(t.note) + '</p></li>'; }).join('') + '</ul>' +
         '<h3>Against the bookmakers</h3><ul class="facts">' +
         '<li>Match result accuracy score: model 0.990, market 0.972 (lower is better). The market is sharper.</li>' +
@@ -664,7 +729,8 @@ h1.dt .dot{width:12px;height:12px}
         '<h3>Rules for playing</h3><ol class="facts">' +
         '<li><b>Paper first.</b> Log bets as paper until you have 100 settled bets and the profit is positive.</li>' +
         '<li><b>Check break-even.</b> At odds of 1.25 you must win 80 of every 100, and one loss takes four wins to repay. Short odds leave no room for error.</li>' +
-        '<li><b>Real money only when the page says "Worth a small test stake".</b> That means: a team to score 1+, the model at 80% or more, and a cautious edge of 5% or more. Everything else is paper only.</li>' +
+        '<li><b>Real money only when the page says "Worth a small test stake".</b> That means: a team to score 1+, the model at 80% or more, a cautious edge of 5% or more, a checked league, and no thin data. Everything else is paper only.</li>' +
+        '<li><b>Accumulators multiply the risk.</b> Five legs that are each 80% likely all win only 33% of the time, and the bookmaker\'s margin is charged on every leg. Check the scorecard above before you build one.</li>' +
         '<li><b>Stake small and flat.</b> No more than 2% of your bankroll on one bet. Never raise the stake to win a loss back, and no accumulators to recover.</li>' +
         '<li><b>Stop at your daily limit.</b> Set it in My bets, and stop for the day when you reach it.</li>' +
         '<li><b>Let the numbers decide.</b> After 100 settled bets, if "Won" is below "Needed to break even", stop and fix the model, not the stake.</li></ol></section>';
@@ -725,8 +791,12 @@ h1.dt .dot{width:12px;height:12px}
   window.addEventListener('hashchange', route);
 
   /* ---------- start ---------- */
+  function optJson(name) {
+    return fetch(name + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
   function start() {
     var done = function () { renderPanel(); route(); };
+    var extras = Promise.all([optJson('scorecard.json'), optJson('league_report.json')]).then(function (x) { S.score = x[0]; S.lrep = x[1]; });
     fetch('predictions.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (raw) { setData(raw, 'predictions.json on this site', false, false); })
@@ -735,6 +805,7 @@ h1.dt .dot{width:12px;height:12px}
         try { if (saved) { setData(JSON.parse(saved), lsGet('fai-src') || 'saved on this phone', false, false); return; } } catch (e) {}
         setData(demoRaw(), 'demo', true, false);
       })
+      .then(function () { return extras; })
       .then(done);
   }
   start();
