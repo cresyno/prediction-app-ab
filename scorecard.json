@@ -1,89 +1,89 @@
 {
- "generated": "2026-12-03T23:04:54",
- "graded": 68,
- "pending": 99,
+ "generated": "2026-12-04T14:02:08",
+ "graded": 70,
+ "pending": 128,
  "missing": 0,
  "from": "2026-11-28",
- "to": "2026-12-02",
+ "to": "2026-12-04",
  "markets": [
   {
-   "n": 68,
-   "said": 0.426,
-   "actual": 0.382,
+   "n": 70,
+   "said": 0.425,
+   "actual": 0.371,
    "name": "Home win"
   },
   {
-   "n": 68,
-   "said": 0.246,
-   "actual": 0.25,
+   "n": 70,
+   "said": 0.247,
+   "actual": 0.271,
    "name": "Draw"
   },
   {
-   "n": 68,
+   "n": 70,
    "said": 0.328,
-   "actual": 0.368,
+   "actual": 0.357,
    "name": "Away win"
   },
   {
-   "n": 68,
+   "n": 70,
    "said": 0.937,
-   "actual": 0.926,
+   "actual": 0.914,
    "name": "Over 0.5 goals"
   },
   {
-   "n": 68,
-   "said": 0.784,
-   "actual": 0.779,
+   "n": 70,
+   "said": 0.783,
+   "actual": 0.771,
    "name": "Over 1.5 goals"
   },
   {
-   "n": 68,
-   "said": 0.551,
-   "actual": 0.603,
+   "n": 70,
+   "said": 0.55,
+   "actual": 0.586,
    "name": "Over 2.5 goals"
   },
   {
-   "n": 68,
-   "said": 0.565,
-   "actual": 0.559,
+   "n": 70,
+   "said": 0.564,
+   "actual": 0.557,
    "name": "Both teams score"
   },
   {
-   "n": 68,
+   "n": 70,
    "said": 0.777,
-   "actual": 0.794,
+   "actual": 0.786,
    "name": "Home team scores 1+"
   },
   {
-   "n": 68,
-   "said": 0.725,
-   "actual": 0.691,
+   "n": 70,
+   "said": 0.724,
+   "actual": 0.686,
    "name": "Away team scores 1+"
   }
  ],
  "buckets": [
   {
-   "n": 206,
-   "said": 0.318,
-   "actual": 0.316,
+   "n": 213,
+   "said": 0.32,
+   "actual": 0.315,
    "label": "under 50%"
   },
   {
-   "n": 84,
+   "n": 87,
    "said": 0.545,
-   "actual": 0.595,
+   "actual": 0.586,
    "label": "50-60%"
   },
   {
-   "n": 90,
+   "n": 91,
    "said": 0.646,
-   "actual": 0.622,
+   "actual": 0.626,
    "label": "60-70%"
   },
   {
-   "n": 95,
+   "n": 100,
    "said": 0.752,
-   "actual": 0.747,
+   "actual": 0.73,
    "label": "70-80%"
   },
   {
@@ -93,9 +93,9 @@
    "label": "80-90%"
   },
   {
-   "n": 70,
-   "said": 0.938,
-   "actual": 0.914,
+   "n": 72,
+   "said": 0.937,
+   "actual": 0.903,
    "label": "90%+"
   }
  ],
@@ -113,11 +113,11 @@
  },
  "by_league": [
   {
-   "n": 36,
-   "said": 0.746,
-   "actual": 0.778,
+   "n": 38,
+   "said": 0.745,
+   "actual": 0.789,
    "name": "Premier League",
-   "games": 18
+   "games": 19
   },
   {
    "n": 20,
