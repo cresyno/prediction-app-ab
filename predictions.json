@@ -1,722 +1,8 @@
 {
- "generated": "2026-12-05T10:00:47",
+ "generated": "2026-12-05T13:57:29",
  "times": "Nigerian time (WAT)",
  "leagues": 36,
  "matches": [
-  {
-   "league": "Turkish Super Lig",
-   "div": "T1",
-   "date": "2026-12-05",
-   "time": "11:30",
-   "home": "Konyaspor",
-   "away": "Gaziantep",
-   "xg_home": 1.47,
-   "xg_away": 1.07,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4554623410857213,
-     "Draw": 0.2775576367728485,
-     "Away Win": 0.26698002214143035
-    },
-    "Total Goals": {
-     "Over 0.5": 0.913155948414595,
-     "Over 1.5": 0.7302899151401054,
-     "Over 2.5": 0.4677737106697195,
-     "Over 3.5": 0.2521669104320722
-    },
-    "Team Goals": {
-     "Konyaspor Over 0.5": 0.7708437718088871,
-     "Konyaspor Over 1.5": 0.4332160413025383,
-     "Gaziantep Over 0.5": 0.6576869207846553,
-     "Gaziantep Over 1.5": 0.2907171863635498
-    },
-    "BTTS": {
-     "Yes": 0.5153747441789477,
-     "No": 0.4846252558210523
-    },
-    "Correct Score": {
-     "1-1": 0.1323000360890466,
-     "1-0": 0.10717351056618561,
-     "2-1": 0.09127352125446743,
-     "0-0": 0.08684405158540519
-    }
-   },
-   "form_home": {
-    "fts": 40.0,
-    "cs": 20.0,
-    "btts": 40.0
-   },
-   "form_away": {
-    "fts": 60.0,
-    "cs": 0.0,
-    "btts": 40.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "2. Bundesliga",
-   "div": "D2",
-   "date": "2026-12-05",
-   "time": "13:00",
-   "home": "Kaiserslautern",
-   "away": "Greuther Furth",
-   "xg_home": 1.86,
-   "xg_away": 1.21,
-   "markets": {
-    "Result": {
-     "Home Win": 0.5190794394085797,
-     "Draw": 0.23949219488800283,
-     "Away Win": 0.2414283657034173
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9471748173243913,
-     "Over 1.5": 0.8173417302645671,
-     "Over 2.5": 0.5921595361310686,
-     "Over 3.5": 0.36829344781900775
-    },
-    "Team Goals": {
-     "Kaiserslautern Over 0.5": 0.844128229748605,
-     "Kaiserslautern Over 1.5": 0.554405346967459,
-     "Greuther Furth Over 0.5": 0.7019819137337376,
-     "Greuther Furth Over 1.5": 0.341200869803521
-    },
-    "BTTS": {
-     "Yes": 0.5989353261579513,
-     "No": 0.40106467384204864
-    },
-    "Correct Score": {
-     "1-1": 0.1108991001026069,
-     "2-1": 0.0971430742095758,
-     "2-0": 0.08024366456337134,
-     "1-0": 0.07997008307162844
-    }
-   },
-   "form_home": {
-    "fts": 40.0,
-    "cs": 40.0,
-    "btts": 20.0
-   },
-   "form_away": {
-    "fts": 60.0,
-    "cs": 40.0,
-    "btts": 20.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "2. Bundesliga",
-   "div": "D2",
-   "date": "2026-12-05",
-   "time": "13:00",
-   "home": "Karlsruhe",
-   "away": "Holstein Kiel",
-   "xg_home": 1.54,
-   "xg_away": 1.38,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4072216253403782,
-     "Draw": 0.25983670351910676,
-     "Away Win": 0.33294167114051515
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9390492964117118,
-     "Over 1.5": 0.7954802294249649,
-     "Over 2.5": 0.5585227650160381,
-     "Over 3.5": 0.3347273118705239
-    },
-    "Team Goals": {
-     "Karlsruhe Over 0.5": 0.786312102665015,
-     "Karlsruhe Over 1.5": 0.4565405036555443,
-     "Holstein Kiel Over 0.5": 0.7474660215862763,
-     "Holstein Kiel Over 1.5": 0.39992630820956554
-    },
-    "BTTS": {
-     "Yes": 0.5947288278395797,
-     "No": 0.4052711721604206
-    },
-    "Correct Score": {
-     "1-1": 0.12159597573495215,
-     "2-1": 0.08843435597998987,
-     "1-2": 0.07886282151432286,
-     "1-0": 0.07629128513029561
-    }
-   },
-   "form_home": {
-    "fts": 40.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "form_away": {
-    "fts": 40.0,
-    "cs": 40.0,
-    "btts": 20.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "2. Bundesliga",
-   "div": "D2",
-   "date": "2026-12-05",
-   "time": "13:00",
-   "home": "Nurnberg",
-   "away": "Bochum",
-   "xg_home": 1.64,
-   "xg_away": 1.23,
-   "markets": {
-    "Result": {
-     "Home Win": 0.46084161182525885,
-     "Draw": 0.25765355960908626,
-     "Away Win": 0.2815048285656548
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9362809972400168,
-     "Over 1.5": 0.7874389588925095,
-     "Over 2.5": 0.546896967559836,
-     "Over 3.5": 0.323511020330217
-    },
-    "Team Goals": {
-     "Nurnberg Over 0.5": 0.80520473128622,
-     "Nurnberg Over 1.5": 0.48655718112055163,
-     "Bochum Over 0.5": 0.7087234657993794,
-     "Bochum Over 1.5": 0.34943902944442334
-    },
-    "BTTS": {
-     "Yes": 0.5776471998455827,
-     "No": 0.4223528001544174
-    },
-    "Correct Score": {
-     "1-1": 0.12146481746751446,
-     "2-1": 0.09363779373405673,
-     "1-0": 0.08583484203341954,
-     "2-0": 0.07591336910041585
-    }
-   },
-   "form_home": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "form_away": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Premier League",
-   "div": "E0",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Chelsea",
-   "away": "Liverpool",
-   "xg_home": 1.58,
-   "xg_away": 1.7,
-   "markets": {
-    "Result": {
-     "Home Win": 0.34993435683500207,
-     "Draw": 0.24739564528626415,
-     "Away Win": 0.402669997878734
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9539380168754371,
-     "Over 1.5": 0.8471476137311277,
-     "Over 2.5": 0.636242828231046,
-     "Over 3.5": 0.414913034920346
-    },
-    "Team Goals": {
-     "Chelsea Over 0.5": 0.7933713142423753,
-     "Chelsea Over 1.5": 0.46755242995295215,
-     "Liverpool Over 0.5": 0.8176262095857693,
-     "Liverpool Over 1.5": 0.5072809592055787
-    },
-    "BTTS": {
-     "Yes": 0.6570595069527074,
-     "No": 0.34294049304729257
-    },
-    "Correct Score": {
-     "1-1": 0.10949466971802929,
-     "1-2": 0.08603477721200348,
-     "2-1": 0.0797217821225419,
-     "2-2": 0.06783122831789505
-    }
-   },
-   "form_home": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "form_away": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Championship",
-   "div": "E1",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Bolton",
-   "away": "Blackburn",
-   "xg_home": 1.58,
-   "xg_away": 1.32,
-   "markets": {
-    "Result": {
-     "Home Win": 0.43211158085359563,
-     "Draw": 0.2502492446051497,
-     "Away Win": 0.31763917454125457
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9424828737044847,
-     "Over 1.5": 0.7870740558523694,
-     "Over 2.5": 0.5531432388403036,
-     "Over 3.5": 0.3295131294835589
-    },
-    "Team Goals": {
-     "Bolton Over 0.5": 0.7933050826985547,
-     "Bolton Over 1.5": 0.46744800485554855,
-     "Blackburn Over 0.5": 0.7327658064823304,
-     "Blackburn Over 1.5": 0.3801155384598493
-    },
-    "BTTS": {
-     "Yes": 0.5835880154764005,
-     "No": 0.4164119845235994
-    },
-    "Correct Score": {
-     "1-1": 0.11719476260462085,
-     "2-1": 0.09058134030247685,
-     "1-0": 0.08479897663313804,
-     "1-2": 0.07582170962459961
-    }
-   },
-   "form_home": {
-    "fts": 0.0,
-    "cs": 20.0,
-    "btts": 80.0
-   },
-   "form_away": {
-    "fts": 0.0,
-    "cs": 40.0,
-    "btts": 60.0
-   },
-   "thin_home": true,
-   "thin_away": false
-  },
-  {
-   "league": "Championship",
-   "div": "E1",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Bristol City",
-   "away": "Swansea",
-   "xg_home": 1.36,
-   "xg_away": 1.16,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4105041732574651,
-     "Draw": 0.272199881434278,
-     "Away Win": 0.31729594530825705
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9170828688454749,
-     "Over 1.5": 0.7194593623013693,
-     "Over 2.5": 0.4615049636401252,
-     "Over 3.5": 0.24687392408462397
-    },
-    "Team Goals": {
-     "Bristol City Over 0.5": 0.7430007969667161,
-     "Bristol City Over 1.5": 0.3938204756595944,
-     "Swansea Over 0.5": 0.6871694339426174,
-     "Swansea Over 1.5": 0.3236310343778009
-    },
-    "BTTS": {
-     "Yes": 0.5130873620638586,
-     "No": 0.48691263793614137
-    },
-    "Correct Score": {
-     "1-1": 0.12946038016084627,
-     "1-0": 0.1067143525772787,
-     "0-1": 0.0909091539668266,
-     "2-1": 0.08623588789208447
-    }
-   },
-   "form_home": {
-    "fts": 60.0,
-    "cs": 0.0,
-    "btts": 40.0
-   },
-   "form_away": {
-    "fts": 0.0,
-    "cs": 20.0,
-    "btts": 80.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Championship",
-   "div": "E1",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Middlesbrough",
-   "away": "Derby",
-   "xg_home": 1.97,
-   "xg_away": 0.9,
-   "markets": {
-    "Result": {
-     "Home Win": 0.6210723481131913,
-     "Draw": 0.21599799383802967,
-     "Away Win": 0.1629296580487789
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9409107154185296,
-     "Over 1.5": 0.781454414071578,
-     "Over 2.5": 0.5454566423578403,
-     "Over 3.5": 0.3221335312682273
-    },
-    "Team Goals": {
-     "Middlesbrough Over 0.5": 0.8598949636900058,
-     "Middlesbrough Over 1.5": 0.5845367351794817,
-     "Derby Over 0.5": 0.5925226148328296,
-     "Derby Over 1.5": 0.22670170479743598
-    },
-    "BTTS": {
-     "Yes": 0.5115068631043057,
-     "No": 0.4884931368956942
-    },
-    "Correct Score": {
-     "2-0": 0.11025946627909859,
-     "1-0": 0.11020260020061011,
-     "1-1": 0.10273144847657635,
-     "2-1": 0.09898762425229769
-    }
-   },
-   "form_home": {
-    "fts": 60.0,
-    "cs": 40.0,
-    "btts": 20.0
-   },
-   "form_away": {
-    "fts": 80.0,
-    "cs": 20.0,
-    "btts": 20.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Championship",
-   "div": "E1",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Watford",
-   "away": "Millwall",
-   "xg_home": 1.21,
-   "xg_away": 1.21,
-   "markets": {
-    "Result": {
-     "Home Win": 0.36069735334784114,
-     "Draw": 0.2800335346517411,
-     "Away Win": 0.3592691120004179
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9090243490154708,
-     "Over 1.5": 0.6997484409573148,
-     "Over 2.5": 0.4370567987565783,
-     "Over 3.5": 0.22671872296273865
-    },
-    "Team Goals": {
-     "Watford Over 0.5": 0.7031282550602008,
-     "Watford Over 1.5": 0.34259083887202596,
-     "Millwall Over 0.5": 0.702248850499229,
-     "Millwall Over 1.5": 0.34152414319974045
-    },
-    "BTTS": {
-     "Yes": 0.49635275654395894,
-     "No": 0.5036472434560411
-    },
-    "Correct Score": {
-     "1-1": 0.13263650159939752,
-     "1-0": 0.10476868243366269,
-     "0-1": 0.10450722562449324,
-     "0-0": 0.09097565098452925
-    }
-   },
-   "form_home": {
-    "fts": 80.0,
-    "cs": 60.0,
-    "btts": 0.0
-   },
-   "form_away": {
-    "fts": 80.0,
-    "cs": 0.0,
-    "btts": 20.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "National League",
-   "div": "EC",
-   "date": "2026-12-05",
-   "time": "13:30",
-   "home": "Gateshead",
-   "away": "Hornchurch",
-   "xg_home": 1.39,
-   "xg_away": 1.22,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4091771693553275,
-     "Draw": 0.26050900471384186,
-     "Away Win": 0.3303138259308309
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9270116222257156,
-     "Over 1.5": 0.7321715181201477,
-     "Over 2.5": 0.4823611400517698,
-     "Over 3.5": 0.26468396414524037
-    },
-    "Team Goals": {
-     "Gateshead Over 0.5": 0.7498953769825081,
-     "Gateshead Over 1.5": 0.403281329217461,
-     "Hornchurch Over 0.5": 0.7039643050863724,
-     "Hornchurch Over 1.5": 0.3436073619894254
-    },
-    "BTTS": {
-     "Yes": 0.526848059843165,
-     "No": 0.47315194015683526
-    },
-    "Correct Score": {
-     "1-1": 0.12385326058526194,
-     "1-0": 0.10366164859876069,
-     "0-1": 0.09117845550680727,
-     "2-1": 0.08655128082717474
-    }
-   },
-   "form_home": {
-    "fts": 40.0,
-    "cs": 0.0,
-    "btts": 60.0
-   },
-   "form_away": {
-    "fts": 40.0,
-    "cs": 40.0,
-    "btts": 40.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Ligue 2",
-   "div": "F2",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "home": "Dunkerque",
-   "away": "Red Star",
-   "xg_home": 1.45,
-   "xg_away": 1.2,
-   "markets": {
-    "Result": {
-     "Home Win": 0.43198808263152866,
-     "Draw": 0.2539785915246052,
-     "Away Win": 0.3140333258438661
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9316899859531664,
-     "Over 1.5": 0.7402189262495499,
-     "Over 2.5": 0.4944695220833251,
-     "Over 3.5": 0.27528835331616724
-    },
-    "Team Goals": {
-     "Dunkerque Over 0.5": 0.7661677946653298,
-     "Dunkerque Over 1.5": 0.42637408163473567,
-     "Red Star Over 0.5": 0.6983670782174187,
-     "Red Star Over 1.5": 0.33684658275101387
-    },
-    "BTTS": {
-     "Yes": 0.5328448869295827,
-     "No": 0.46715511307041724
-    },
-    "Correct Score": {
-     "1-1": 0.12062091423606275,
-     "1-0": 0.1047144477198972,
-     "2-1": 0.08925432718433246,
-     "0-1": 0.08675661198371927
-    }
-   },
-   "form_home": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "form_away": {
-    "fts": 40.0,
-    "cs": 0.0,
-    "btts": 60.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "La Liga",
-   "div": "SP1",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "home": "Santander",
-   "away": "La Coruna",
-   "xg_home": 2.04,
-   "xg_away": 1.61,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4765348319215881,
-     "Draw": 0.21878202475998818,
-     "Away Win": 0.30468314331842383
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9710667458870461,
-     "Over 1.5": 0.8811854432345765,
-     "Over 2.5": 0.7047222054021101,
-     "Over 3.5": 0.4937979923355286
-    },
-    "Team Goals": {
-     "Santander Over 0.5": 0.8694485450381997,
-     "Santander Over 1.5": 0.6036460927780642,
-     "La Coruna Over 0.5": 0.7994329083258401,
-     "La Coruna Over 1.5": 0.4772003080842351
-    },
-    "BTTS": {
-     "Yes": 0.697814707476994,
-     "No": 0.3021852925230062
-    },
-    "Correct Score": {
-     "1-1": 0.08839914381981427,
-     "2-1": 0.08719181751468928,
-     "2-2": 0.07004151539275082,
-     "1-2": 0.06880314056172718
-    }
-   },
-   "form_home": {
-    "fts": 20.0,
-    "cs": 0.0,
-    "btts": 80.0
-   },
-   "form_away": {
-    "fts": 40.0,
-    "cs": 20.0,
-    "btts": 60.0
-   },
-   "thin_home": true,
-   "thin_away": true
-  },
-  {
-   "league": "La Liga 2",
-   "div": "SP2",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "home": "Sociedad B",
-   "away": "Leganes",
-   "xg_home": 1.41,
-   "xg_away": 1.15,
-   "markets": {
-    "Result": {
-     "Home Win": 0.4289561230782872,
-     "Draw": 0.26363842884179883,
-     "Away Win": 0.3074054480799142
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9228730050024934,
-     "Over 1.5": 0.7256334730744896,
-     "Over 2.5": 0.47241900821547245,
-     "Over 3.5": 0.2561224733011031
-    },
-    "Team Goals": {
-     "Sociedad B Over 0.5": 0.7561326391136143,
-     "Sociedad B Over 1.5": 0.41200381947481574,
-     "Leganes Over 0.5": 0.6841747870951355,
-     "Leganes Over 1.5": 0.3201652635317504
-    },
-    "BTTS": {
-     "Yes": 0.517434421206256,
-     "No": 0.482565578793744
-    },
-    "Correct Score": {
-     "1-1": 0.12537370150616547,
-     "1-0": 0.10857702390410687,
-     "0-1": 0.08866250802389698,
-     "2-1": 0.08838349311713105
-    }
-   },
-   "form_home": {
-    "fts": 40.0,
-    "cs": 40.0,
-    "btts": 40.0
-   },
-   "form_away": {
-    "fts": 20.0,
-    "cs": 20.0,
-    "btts": 80.0
-   },
-   "thin_home": false,
-   "thin_away": false
-  },
-  {
-   "league": "Turkish Super Lig",
-   "div": "T1",
-   "date": "2026-12-05",
-   "time": "14:00",
-   "home": "Amedspor",
-   "away": "Alanyaspor",
-   "xg_home": 2.15,
-   "xg_away": 1.02,
-   "markets": {
-    "Result": {
-     "Home Win": 0.6242871928314926,
-     "Draw": 0.2117147062249585,
-     "Away Win": 0.16399810094354883
-    },
-    "Total Goals": {
-     "Over 0.5": 0.9516294056939676,
-     "Over 1.5": 0.830763387454544,
-     "Over 2.5": 0.6132577899829026,
-     "Over 3.5": 0.3902199183028602
-    },
-    "Team Goals": {
-     "Amedspor Over 0.5": 0.8830267260555985,
-     "Amedspor Over 1.5": 0.6320224810139384,
-     "Alanyaspor Over 0.5": 0.6399942561620307,
-     "Alanyaspor Over 1.5": 0.27219967824680025
-    },
-    "BTTS": {
-     "Yes": 0.5713915765236616,
-     "No": 0.4286084234763384
-    },
-    "Correct Score": {
-     "2-1": 0.09904916397885315,
-     "1-1": 0.098577544170544,
-     "2-0": 0.09695158682560723,
-     "1-0": 0.08410342613219525
-    }
-   },
-   "form_home": {
-    "fts": 20.0,
-    "cs": 0.0,
-    "btts": 80.0
-   },
-   "form_away": {
-    "fts": 40.0,
-    "cs": 0.0,
-    "btts": 60.0
-   },
-   "thin_home": true,
-   "thin_away": false
-  },
   {
    "league": "Serie A",
    "div": "I1",
@@ -2146,6 +1432,57 @@
    "thin_away": false
   },
   {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-05",
+   "time": "16:00",
+   "home": "Aalesund",
+   "away": "Bodo/Glimt",
+   "xg_home": 1.25,
+   "xg_away": 3.25,
+   "markets": {
+    "Result": {
+     "Home Win": 0.1110549077325652,
+     "Draw": 0.12819826393223746,
+     "Away Win": 0.7607468283351974
+    },
+    "Total Goals": {
+     "Over 0.5": 0.989496049483723,
+     "Over 1.5": 0.9384399598614687,
+     "Over 2.5": 0.826665192706287,
+     "Over 3.5": 0.6580230385879607
+    },
+    "Team Goals": {
+     "Aalesund Over 0.5": 0.7147519003224428,
+     "Aalesund Over 1.5": 0.356937811193725,
+     "Bodo/Glimt Over 0.5": 0.9611510133591903,
+     "Bodo/Glimt Over 1.5": 0.8349448205758979
+    },
+    "BTTS": {
+     "Yes": 0.6864068641979101,
+     "No": 0.31359313580209
+    },
+    "Correct Score": {
+     "1-3": 0.07943077394152794,
+     "1-2": 0.07335151328957873,
+     "0-3": 0.06332192613742442,
+     "0-2": 0.0584755614997557
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
    "league": "Scottish Premiership",
    "div": "SC0",
    "date": "2026-12-05",
@@ -3217,6 +2554,57 @@
    "thin_away": false
   },
   {
+   "league": "Danish Superliga",
+   "div": "DNK",
+   "date": "2026-12-05",
+   "time": "17:00",
+   "home": "Aarhus",
+   "away": "Randers FC",
+   "xg_home": 1.88,
+   "xg_away": 0.91,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5909794605151432,
+     "Draw": 0.2422646941288435,
+     "Away Win": 0.16675584535601332
+    },
+    "Total Goals": {
+     "Over 0.5": 0.927705041282001,
+     "Over 1.5": 0.7767389878849867,
+     "Over 2.5": 0.526775527992496,
+     "Over 3.5": 0.30455190805144045
+    },
+    "Team Goals": {
+     "Aarhus Over 0.5": 0.8469152203594008,
+     "Aarhus Over 1.5": 0.5596106031653074,
+     "Randers FC Over 0.5": 0.5964512133152299,
+     "Randers FC Over 1.5": 0.23024768139468874
+    },
+    "BTTS": {
+     "Yes": 0.5156613923926296,
+     "No": 0.4843386076073703
+    },
+    "Correct Score": {
+     "1-1": 0.11572974718768586,
+     "2-0": 0.10879758310612327,
+     "1-0": 0.105423648043479,
+     "2-1": 0.09872922559175815
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
    "league": "Turkish Super Lig",
    "div": "T1",
    "date": "2026-12-05",
@@ -3370,6 +2758,57 @@
    "thin_away": true
   },
   {
+   "league": "Polish Ekstraklasa",
+   "div": "POL",
+   "date": "2026-12-05",
+   "time": "17:30",
+   "home": "Motor Lublin",
+   "away": "Lech Poznan",
+   "xg_home": 1.39,
+   "xg_away": 1.97,
+   "markets": {
+    "Result": {
+     "Home Win": 0.2599538183815142,
+     "Draw": 0.23785990794445078,
+     "Away Win": 0.5021862736740349
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9555499614242341,
+     "Over 1.5": 0.8586492900775538,
+     "Over 2.5": 0.6529723824023126,
+     "Over 3.5": 0.43342781240729883
+    },
+    "Team Goals": {
+     "Motor Lublin Over 0.5": 0.750353662029074,
+     "Motor Lublin Over 1.5": 0.4039168748640459,
+     "Lech Poznan Over 0.5": 0.8612116136797372,
+     "Lech Poznan Over 1.5": 0.5871306012914258
+    },
+    "BTTS": {
+     "Yes": 0.6560153142845772,
+     "No": 0.34398468571542273
+    },
+    "Correct Score": {
+     "1-1": 0.10475377153276286,
+     "1-2": 0.09375593731168742,
+     "0-2": 0.06756160800482455,
+     "2-1": 0.0658827561096463
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
    "league": "Serie A",
    "div": "I1",
    "date": "2026-12-05",
@@ -3418,6 +2857,108 @@
     "btts": 40.0
    },
    "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-05",
+   "time": "18:00",
+   "home": "Valerenga",
+   "away": "Rosenborg",
+   "xg_home": 1.53,
+   "xg_away": 1.88,
+   "markets": {
+    "Result": {
+     "Home Win": 0.31755294410779683,
+     "Draw": 0.22052024186996677,
+     "Away Win": 0.4619268140222365
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9679413195804953,
+     "Over 1.5": 0.8522621398858715,
+     "Over 2.5": 0.6608104238529102,
+     "Over 3.5": 0.44226598530700545
+    },
+    "Team Goals": {
+     "Valerenga Over 0.5": 0.7827991956279259,
+     "Valerenga Over 1.5": 0.4511479802697444,
+     "Rosenborg Over 0.5": 0.8467869059625097,
+     "Rosenborg Over 1.5": 0.5593698435016465
+    },
+    "BTTS": {
+     "Yes": 0.6616447820099403,
+     "No": 0.3383552179900598
+    },
+    "Correct Score": {
+     "1-1": 0.09410289123405124,
+     "1-2": 0.08940891142454409,
+     "2-1": 0.07277535082847895,
+     "2-2": 0.06826073739350864
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Swiss Super League",
+   "div": "SWZ",
+   "date": "2026-12-05",
+   "time": "18:00",
+   "home": "Thun",
+   "away": "Luzern",
+   "xg_home": 2.49,
+   "xg_away": 1.87,
+   "markets": {
+    "Result": {
+     "Home Win": 0.515102935402466,
+     "Draw": 0.19560722511501957,
+     "Away Win": 0.2892898394825146
+    },
+    "Total Goals": {
+     "Over 0.5": 0.984472638351009,
+     "Over 1.5": 0.9339205229260615,
+     "Over 2.5": 0.809452976092503,
+     "Over 3.5": 0.6326601900444254
+    },
+    "Team Goals": {
+     "Thun Over 0.5": 0.9167223998915864,
+     "Thun Over 1.5": 0.7097247433214748,
+     "Luzern Over 0.5": 0.8458047968347777,
+     "Luzern Over 1.5": 0.5575306385201101
+    },
+    "BTTS": {
+     "Yes": 0.778054558375355,
+     "No": 0.22194544162464502
+    },
+    "Correct Score": {
+     "2-1": 0.0741614775000281,
+     "2-2": 0.0693239383159833,
+     "1-1": 0.06235843040201951,
+     "3-1": 0.06144610327506264
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
    "thin_away": false
   },
   {
@@ -3926,6 +3467,57 @@
     "fts": 0.0,
     "cs": 80.0,
     "btts": 20.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Swiss Super League",
+   "div": "SWZ",
+   "date": "2026-12-05",
+   "time": "20:30",
+   "home": "Zurich",
+   "away": "Lugano",
+   "xg_home": 1.26,
+   "xg_away": 1.74,
+   "markets": {
+    "Result": {
+     "Home Win": 0.27131433698541646,
+     "Draw": 0.24512219599278384,
+     "Away Win": 0.48356346702179964
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9453068431858985,
+     "Over 1.5": 0.8057732908222626,
+     "Over 2.5": 0.5768269839708869,
+     "Over 3.5": 0.3527846357216619
+    },
+    "Team Goals": {
+     "Zurich Over 0.5": 0.7153543408495177,
+     "Zurich Over 1.5": 0.357694146372643,
+     "Lugano Over 0.5": 0.8251047651714859,
+     "Lugano Over 1.5": 0.5201626004149037
+    },
+    "BTTS": {
+     "Yes": 0.5951522628351054,
+     "No": 0.4048477371648946
+    },
+    "Correct Score": {
+     "1-1": 0.11397566136509914,
+     "1-2": 0.09508184356159179,
+     "0-1": 0.08189047607585155,
+     "0-2": 0.07567136195689295
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
    },
    "thin_home": false,
    "thin_away": false
@@ -4492,6 +4084,261 @@
    "thin_away": false
   },
   {
+   "league": "MLS",
+   "div": "USA",
+   "date": "2026-12-06",
+   "time": "01:30",
+   "home": "New England Revolution",
+   "away": "Columbus Crew",
+   "xg_home": 1.46,
+   "xg_away": 1.46,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3745822052164997,
+     "Draw": 0.2512611806876182,
+     "Away Win": 0.37415661409588186
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9439588279477437,
+     "Over 1.5": 0.7916273498948604,
+     "Over 2.5": 0.5596729068501162,
+     "Over 3.5": 0.3358475552400518
+    },
+    "Team Goals": {
+     "New England Revolution Over 0.5": 0.7683910775516174,
+     "New England Revolution Over 1.5": 0.429615446398925,
+     "Columbus Crew Over 0.5": 0.7681693969400353,
+     "Columbus Crew Over 1.5": 0.42929129965004503
+    },
+    "BTTS": {
+     "Yes": 0.592601646543909,
+     "No": 0.40739835345609104
+    },
+    "Correct Score": {
+     "1-1": 0.11715077718021907,
+     "2-1": 0.083961955408718,
+     "1-2": 0.08390704033443075,
+     "1-0": 0.07619142298516969
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 80.0,
+    "btts": 20.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Mexico Liga MX",
+   "div": "MEX",
+   "date": "2026-12-06",
+   "time": "04:00",
+   "home": "Cruz Azul",
+   "away": "Toluca",
+   "xg_home": 1.71,
+   "xg_away": 1.42,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4391105725227527,
+     "Draw": 0.2468907580724065,
+     "Away Win": 0.3139986694048408
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9500481247960718,
+     "Over 1.5": 0.8249684678805465,
+     "Over 2.5": 0.6044530039957813,
+     "Over 3.5": 0.38098731025794585
+    },
+    "Team Goals": {
+     "Cruz Azul Over 0.5": 0.8188411332208682,
+     "Cruz Azul Over 1.5": 0.5093524363943746,
+     "Toluca Over 0.5": 0.7577262578882993,
+     "Toluca Over 1.5": 0.4142578394463567
+    },
+    "BTTS": {
+     "Yes": 0.6265192663130958,
+     "No": 0.3734807336869042
+    },
+    "Correct Score": {
+     "1-1": 0.11236143185728673,
+     "2-1": 0.09080019975062599,
+     "1-2": 0.07534979409584633,
+     "1-0": 0.06891914608879515
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Japan J1 League",
+   "div": "JPN",
+   "date": "2026-12-06",
+   "time": "06:00",
+   "home": "Sanfrecce Hiroshima",
+   "away": "Vissel Kobe",
+   "xg_home": 1.37,
+   "xg_away": 0.98,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4592124591901902,
+     "Draw": 0.27100840383167607,
+     "Away Win": 0.2697791369781337
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9061079245116961,
+     "Over 1.5": 0.6805735900392863,
+     "Over 2.5": 0.41844401931352854,
+     "Over 3.5": 0.21188853814240313
+    },
+    "Team Goals": {
+     "Sanfrecce Hiroshima Over 0.5": 0.7465036888453546,
+     "Sanfrecce Hiroshima Over 1.5": 0.3986037694212716,
+     "Vissel Kobe Over 0.5": 0.6255938868168441,
+     "Vissel Kobe Over 1.5": 0.25777199905582515
+    },
+    "BTTS": {
+     "Yes": 0.4659896511505025,
+     "No": 0.5340103488494974
+    },
+    "Correct Score": {
+     "1-0": 0.1312743496856787,
+     "1-1": 0.12694671203709781,
+     "0-1": 0.0942599847867311,
+     "0-0": 0.09389207548830399
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Japan J1 League",
+   "div": "JPN",
+   "date": "2026-12-06",
+   "time": "07:00",
+   "home": "Gamba Osaka",
+   "away": "Yokohama F. Marinos",
+   "xg_home": 1.33,
+   "xg_away": 1.45,
+   "markets": {
+    "Result": {
+     "Home Win": 0.347002563334018,
+     "Draw": 0.2511873572447631,
+     "Away Win": 0.4018100794212189
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9391938698351969,
+     "Over 1.5": 0.7653262239290446,
+     "Over 2.5": 0.5268541306930558,
+     "Over 3.5": 0.30462589644532034
+    },
+    "Team Goals": {
+     "Gamba Osaka Over 0.5": 0.7360414279198848,
+     "Gamba Osaka Over 1.5": 0.38445830087766825,
+     "Yokohama F. Marinos Over 0.5": 0.7660347116762841,
+     "Yokohama F. Marinos Over 1.5": 0.4261807300603192
+    },
+    "BTTS": {
+     "Yes": 0.5628822697609722,
+     "No": 0.43711773023902795
+    },
+    "Correct Score": {
+     "1-1": 0.11853591233685148,
+     "0-1": 0.09065838496052935,
+     "1-2": 0.08678233362139616,
+     "1-0": 0.08320926094562327
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Japan J1 League",
+   "div": "JPN",
+   "date": "2026-12-06",
+   "time": "08:00",
+   "home": "Kashiwa Reysol",
+   "away": "Avispa Fukuoka",
+   "xg_home": 1.71,
+   "xg_away": 0.75,
+   "markets": {
+    "Result": {
+     "Home Win": 0.6040954425002094,
+     "Draw": 0.23365035829467767,
+     "Away Win": 0.16225419920511297
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9158624607672755,
+     "Over 1.5": 0.7045698360558346,
+     "Over 2.5": 0.4471746804086691,
+     "Over 3.5": 0.2349657406979463
+    },
+    "Team Goals": {
+     "Kashiwa Reysol Over 0.5": 0.8195063860317446,
+     "Kashiwa Reysol Over 1.5": 0.5104901587593744,
+     "Avispa Fukuoka Over 0.5": 0.5290153345562917,
+     "Avispa Fukuoka Over 1.5": 0.17439697121373302
+    },
+    "BTTS": {
+     "Yes": 0.4326592598207606,
+     "No": 0.5673407401792394
+    },
+    "Correct Score": {
+     "1-0": 0.14641408957539442,
+     "2-0": 0.12458836970644162,
+     "1-1": 0.10871064360477985,
+     "2-1": 0.09380628924551776
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 0.0,
+    "btts": 40.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
    "league": "Turkish Super Lig",
    "div": "T1",
    "date": "2026-12-06",
@@ -4849,6 +4696,159 @@
    "thin_away": false
   },
   {
+   "league": "Romanian Liga 1",
+   "div": "ROU",
+   "date": "2026-12-06",
+   "time": "13:30",
+   "home": "UTA Arad",
+   "away": "FC Voluntari",
+   "xg_home": 1.9,
+   "xg_away": 1.11,
+   "markets": {
+    "Result": {
+     "Home Win": 0.554808447672869,
+     "Draw": 0.22858661176939662,
+     "Away Win": 0.21660494055773438
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9476548878432044,
+     "Over 1.5": 0.8042442688790439,
+     "Over 2.5": 0.5777488219020578,
+     "Over 3.5": 0.35370652946665543
+    },
+    "Team Goals": {
+     "UTA Arad Over 0.5": 0.8498617534843558,
+     "UTA Arad Over 1.5": 0.5651690333924497,
+     "FC Voluntari Over 0.5": 0.6697810786024664,
+     "FC Voluntari Over 1.5": 0.30389868724442987
+    },
+    "BTTS": {
+     "Yes": 0.5719879442436175,
+     "No": 0.42801205575638257
+    },
+    "Correct Score": {
+     "1-1": 0.10693067556133316,
+     "2-1": 0.09875813904154133,
+     "1-0": 0.09124430062659675,
+     "2-0": 0.08913193672010569
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 20.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Danish Superliga",
+   "div": "DNK",
+   "date": "2026-12-06",
+   "time": "14:00",
+   "home": "Midtjylland",
+   "away": "Silkeborg",
+   "xg_home": 2.65,
+   "xg_away": 0.95,
+   "markets": {
+    "Result": {
+     "Home Win": 0.7287105514327906,
+     "Draw": 0.16729798070856897,
+     "Away Win": 0.10399146785864058
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9657841569003758,
+     "Over 1.5": 0.881120820922149,
+     "Over 2.5": 0.6971284728393823,
+     "Over 3.5": 0.48461872212696483
+    },
+    "Team Goals": {
+     "Midtjylland Over 0.5": 0.9293744101158943,
+     "Midtjylland Over 1.5": 0.7421837470585035,
+     "Silkeborg Over 0.5": 0.6128743204969632,
+     "Silkeborg Over 1.5": 0.24548976995427277
+    },
+    "BTTS": {
+     "Yes": 0.5764645737124819,
+     "No": 0.42353542628751817
+    },
+    "Correct Score": {
+     "2-0": 0.09603471725547473,
+     "2-1": 0.09113751244993343,
+     "3-0": 0.08484555635372758,
+     "3-1": 0.08051893283487079
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Danish Superliga",
+   "div": "DNK",
+   "date": "2026-12-06",
+   "time": "14:00",
+   "home": "Nordsjaelland",
+   "away": "Lyngby",
+   "xg_home": 2.33,
+   "xg_away": 0.99,
+   "markets": {
+    "Result": {
+     "Home Win": 0.6644168837222967,
+     "Draw": 0.19865920937510256,
+     "Away Win": 0.13692390690260067
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9554954704716454,
+     "Over 1.5": 0.8521179968170699,
+     "Over 2.5": 0.6445024366217775,
+     "Over 3.5": 0.4239904056753237
+    },
+    "Team Goals": {
+     "Nordsjaelland Over 0.5": 0.9026471784496276,
+     "Nordsjaelland Over 1.5": 0.6758689799791557,
+     "Lyngby Over 0.5": 0.6285168537517984,
+     "Lyngby Over 1.5": 0.26065500258705887
+    },
+    "BTTS": {
+     "Yes": 0.5756685617297806,
+     "No": 0.4243314382702193
+    },
+    "Correct Score": {
+     "2-0": 0.0981212739579333,
+     "2-1": 0.09716476734234247,
+     "1-1": 0.09176264497583496,
+     "3-0": 0.07618942243769222
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
    "league": "Greek Super League",
    "div": "G1",
    "date": "2026-12-06",
@@ -5000,6 +5000,57 @@
    },
    "thin_home": true,
    "thin_away": true
+  },
+  {
+   "league": "Swiss Super League",
+   "div": "SWZ",
+   "date": "2026-12-06",
+   "time": "14:00",
+   "home": "Basel",
+   "away": "Servette",
+   "xg_home": 1.54,
+   "xg_away": 1.39,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4065112891503912,
+     "Draw": 0.2555977768968455,
+     "Away Win": 0.33789093395276326
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9416565295354333,
+     "Over 1.5": 0.7958531447656173,
+     "Over 2.5": 0.5617729074910086,
+     "Over 3.5": 0.33789784779022486
+    },
+    "Team Goals": {
+     "Basel Over 0.5": 0.786498626351162,
+     "Basel Over 1.5": 0.45682843495827036,
+     "Servette Over 0.5": 0.7508003204551796,
+     "Servette Over 1.5": 0.40453710634295137
+    },
+    "BTTS": {
+     "Yes": 0.5956424172709082,
+     "No": 0.4043575827290918
+    },
+    "Correct Score": {
+     "1-1": 0.11929165663759328,
+     "2-1": 0.08813228844783011,
+     "1-2": 0.07930761999181879,
+     "1-0": 0.07701470948169094
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
   },
   {
    "league": "Turkish Super Lig",
@@ -5201,6 +5252,57 @@
     "fts": 0.0,
     "cs": 60.0,
     "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Polish Ekstraklasa",
+   "div": "POL",
+   "date": "2026-12-06",
+   "time": "14:45",
+   "home": "Pogon Szczecin",
+   "away": "Gornik Zabrze",
+   "xg_home": 1.39,
+   "xg_away": 1.13,
+   "markets": {
+    "Result": {
+     "Home Win": 0.41684305628200025,
+     "Draw": 0.2922325769352362,
+     "Away Win": 0.29092436678276357
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9061927654797608,
+     "Over 1.5": 0.7290806885654079,
+     "Over 2.5": 0.46036131309890577,
+     "Over 3.5": 0.24591380223265313
+    },
+    "Team Goals": {
+     "Pogon Szczecin Over 0.5": 0.7511791264021319,
+     "Pogon Szczecin Over 1.5": 0.4050637449554328,
+     "Gornik Zabrze Over 0.5": 0.6754379889568974,
+     "Gornik Zabrze Over 1.5": 0.3102152721620193
+    },
+    "BTTS": {
+     "Yes": 0.5204243498792681,
+     "No": 0.4795756501207317
+    },
+    "Correct Score": {
+     "1-1": 0.13945863133227232,
+     "1-0": 0.09928647285947792,
+     "0-0": 0.0938072345202391,
+     "2-1": 0.08791900740025856
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
    },
    "thin_home": false,
    "thin_away": false
@@ -5614,6 +5716,57 @@
    "thin_away": false
   },
   {
+   "league": "Danish Superliga",
+   "div": "DNK",
+   "date": "2026-12-06",
+   "time": "16:00",
+   "home": "Brondby",
+   "away": "Odense",
+   "xg_home": 1.75,
+   "xg_away": 1.06,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5237448202003916,
+     "Draw": 0.2577893038408962,
+     "Away Win": 0.21846587595871217
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9290464461158219,
+     "Over 1.5": 0.7829001681933593,
+     "Over 2.5": 0.5345168006349189,
+     "Over 3.5": 0.311778778031159
+    },
+    "Team Goals": {
+     "Brondby Over 0.5": 0.8266262849296663,
+     "Brondby Over 1.5": 0.5228220955500562,
+     "Odense Over 0.5": 0.6550628079001024,
+     "Odense Over 1.5": 0.2879140927005102
+    },
+    "BTTS": {
+     "Yes": 0.5526426467139467,
+     "No": 0.44735735328605325
+    },
+    "Correct Score": {
+     "1-1": 0.12269182922686687,
+     "2-1": 0.09772738509906176,
+     "1-0": 0.09364285260889883,
+     "2-0": 0.09181513760441776
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
    "league": "La Liga",
    "div": "SP1",
    "date": "2026-12-06",
@@ -5869,6 +6022,108 @@
    "thin_away": false
   },
   {
+   "league": "Swiss Super League",
+   "div": "SWZ",
+   "date": "2026-12-06",
+   "time": "16:30",
+   "home": "Lausanne",
+   "away": "Sion",
+   "xg_home": 1.08,
+   "xg_away": 1.47,
+   "markets": {
+    "Result": {
+     "Home Win": 0.2725409653242786,
+     "Draw": 0.27172431850858886,
+     "Away Win": 0.45573471616713246
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9166813645159957,
+     "Over 1.5": 0.7292494810977609,
+     "Over 2.5": 0.47004940773075693,
+     "Over 3.5": 0.2541011483974987
+    },
+    "Team Goals": {
+     "Lausanne Over 0.5": 0.6610551260626253,
+     "Lausanne Over 1.5": 0.294344626697272,
+     "Sion Over 0.5": 0.7706318730028345,
+     "Sion Over 1.5": 0.4329039384090953
+    },
+    "BTTS": {
+     "Yes": 0.515005634549464,
+     "No": 0.4849943654505359
+    },
+    "Correct Score": {
+     "1-1": 0.12942386413819756,
+     "0-1": 0.10889566762230686,
+     "1-2": 0.09117887906644995,
+     "0-2": 0.08427523543616564
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 60.0,
+    "btts": 20.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Swiss Super League",
+   "div": "SWZ",
+   "date": "2026-12-06",
+   "time": "16:30",
+   "home": "St. Gallen",
+   "away": "Grasshoppers",
+   "xg_home": 1.99,
+   "xg_away": 0.98,
+   "markets": {
+    "Result": {
+     "Home Win": 0.6035345946632306,
+     "Draw": 0.221341598843446,
+     "Away Win": 0.17512380649332338
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9439996696074767,
+     "Over 1.5": 0.800280464793155,
+     "Over 2.5": 0.5692298717130053,
+     "Over 3.5": 0.3452288526313181
+    },
+    "Team Goals": {
+     "St. Gallen Over 0.5": 0.8629432393435306,
+     "St. Gallen Over 1.5": 0.5905610237662694,
+     "Grasshoppers Over 0.5": 0.6243140439574825,
+     "Grasshoppers Over 1.5": 0.2565168483199539
+    },
+    "BTTS": {
+     "Yes": 0.5432576136935364,
+     "No": 0.4567423863064636
+    },
+    "Correct Score": {
+     "1-1": 0.1046914452640605,
+     "2-0": 0.10168385392736241,
+     "2-1": 0.09954866748297463,
+     "1-0": 0.09782014283491546
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
    "league": "Eredivisie",
    "div": "N1",
    "date": "2026-12-06",
@@ -5917,6 +6172,57 @@
     "btts": 20.0
    },
    "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Austrian Bundesliga",
+   "div": "AUT",
+   "date": "2026-12-06",
+   "time": "17:00",
+   "home": "Sturm Graz",
+   "away": "Austria Vienna",
+   "xg_home": 1.82,
+   "xg_away": 1.01,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5532291192967239,
+     "Draw": 0.25037858040498095,
+     "Away Win": 0.19639230029829466
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9302203225188556,
+     "Over 1.5": 0.7852508571295496,
+     "Over 2.5": 0.5381926190496048,
+     "Over 3.5": 0.31523924664674724
+    },
+    "Team Goals": {
+     "Sturm Graz Over 0.5": 0.8383203900831961,
+     "Sturm Graz Over 1.5": 0.5437171626885112,
+     "Austria Vienna Over 0.5": 0.6358140789445066,
+     "Austria Vienna Over 1.5": 0.2679532376135763
+    },
+    "BTTS": {
+     "Yes": 0.5439141465088472,
+     "No": 0.45608585349115255
+    },
+    "Correct Score": {
+     "1-1": 0.11927123091591643,
+     "2-1": 0.0987354959398801,
+     "2-0": 0.09774913089319007,
+     "1-0": 0.09639210788695401
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
    "thin_away": false
   },
   {
@@ -5969,6 +6275,159 @@
    },
    "thin_home": false,
    "thin_away": true
+  },
+  {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-06",
+   "time": "17:00",
+   "home": "KFUM Oslo",
+   "away": "Fredrikstad",
+   "xg_home": 1.36,
+   "xg_away": 1.15,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4191716205071301,
+     "Draw": 0.2640162982256377,
+     "Away Win": 0.31681208126723215
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9206713957878463,
+     "Over 1.5": 0.7139173895060854,
+     "Over 2.5": 0.4597452617505292,
+     "Over 3.5": 0.24539733733635347
+    },
+    "Team Goals": {
+     "KFUM Oslo Over 0.5": 0.7445682445297553,
+     "KFUM Oslo Over 1.5": 0.39595492653144154,
+     "Fredrikstad Over 0.5": 0.6830754916623767,
+     "Fredrikstad Over 1.5": 0.3189001639087583
+    },
+    "BTTS": {
+     "Yes": 0.5069723404042856,
+     "No": 0.49302765959571426
+    },
+    "Correct Score": {
+     "1-1": 0.12533239003724267,
+     "1-0": 0.11210808371063279,
+     "0-1": 0.09464592257112804,
+     "2-1": 0.08663504088521601
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-06",
+   "time": "17:00",
+   "home": "Kristiansund",
+   "away": "Lillestrom",
+   "xg_home": 1.21,
+   "xg_away": 1.45,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3180623395511842,
+     "Draw": 0.2552349175570054,
+     "Away Win": 0.42670274289181037
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9315614593749113,
+     "Over 1.5": 0.7422563530134458,
+     "Over 2.5": 0.49631063531157454,
+     "Over 3.5": 0.2769179933648646
+    },
+    "Team Goals": {
+     "Kristiansund Over 0.5": 0.702463206356919,
+     "Kristiansund Over 1.5": 0.34178391179554374,
+     "Lillestrom Over 0.5": 0.7647037936168939,
+     "Lillestrom Over 1.5": 0.4242512430838985
+    },
+    "BTTS": {
+     "Yes": 0.5356055405989015,
+     "No": 0.4643944594010985
+    },
+    "Correct Score": {
+     "1-1": 0.12122344757934046,
+     "0-1": 0.10286789845171783,
+     "1-2": 0.08883609807082724,
+     "1-0": 0.08643720790974772
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-06",
+   "time": "17:00",
+   "home": "Tromso",
+   "away": "Start",
+   "xg_home": 2.28,
+   "xg_away": 0.91,
+   "markets": {
+    "Result": {
+     "Home Win": 0.6822446541516377,
+     "Draw": 0.18056727462528718,
+     "Away Win": 0.13718807122307525
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9601196363680409,
+     "Over 1.5": 0.827029484029015,
+     "Over 2.5": 0.6190122030754694,
+     "Over 3.5": 0.39631948025899466
+    },
+    "Team Goals": {
+     "Tromso Over 0.5": 0.8977487839860082,
+     "Tromso Over 1.5": 0.6645802334880219,
+     "Start Over 0.5": 0.5992873306720053,
+     "Start Over 1.5": 0.23283132781694676
+    },
+    "BTTS": {
+     "Yes": 0.5369164782899726,
+     "No": 0.4630835217100274
+    },
+    "Correct Score": {
+     "2-0": 0.10653064152911612,
+     "2-1": 0.09742340600763648,
+     "1-0": 0.09452658635242833,
+     "1-1": 0.08435302092795899
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 0.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
   },
   {
    "league": "Turkish Super Lig",
@@ -6226,6 +6685,108 @@
    "thin_away": false
   },
   {
+   "league": "Polish Ekstraklasa",
+   "div": "POL",
+   "date": "2026-12-06",
+   "time": "17:30",
+   "home": "Piast Gliwice",
+   "away": "Jagiellonia",
+   "xg_home": 1.45,
+   "xg_away": 1.25,
+   "markets": {
+    "Result": {
+     "Home Win": 0.40685140207299836,
+     "Draw": 0.28173803776086603,
+     "Away Win": 0.3114105601661356
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9201895666612324,
+     "Over 1.5": 0.763819032420996,
+     "Over 2.5": 0.5062518072068837,
+     "Over 3.5": 0.28579636903457506
+    },
+    "Team Goals": {
+     "Piast Gliwice Over 0.5": 0.7662415858038762,
+     "Piast Gliwice Over 1.5": 0.4264813228124545,
+     "Jagiellonia Over 0.5": 0.7123550707511793,
+     "Jagiellonia Over 1.5": 0.3539412811528771
+    },
+    "BTTS": {
+     "Yes": 0.5584070898938233,
+     "No": 0.44159291010617674
+    },
+    "Correct Score": {
+     "1-1": 0.1343457742396783,
+     "2-1": 0.08849783180089958,
+     "1-0": 0.08515930598372116,
+     "0-0": 0.07981043333876744
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Danish Superliga",
+   "div": "DNK",
+   "date": "2026-12-06",
+   "time": "18:00",
+   "home": "Horsens",
+   "away": "FC Copenhagen",
+   "xg_home": 1.31,
+   "xg_away": 1.9,
+   "markets": {
+    "Result": {
+     "Home Win": 0.25513034615051744,
+     "Draw": 0.24374960501293963,
+     "Away Win": 0.501120048836543
+    },
+    "Total Goals": {
+     "Over 0.5": 0.949711793596526,
+     "Over 1.5": 0.8404820716073094,
+     "Over 2.5": 0.6227319386481343,
+     "Over 3.5": 0.4002961894164131
+    },
+    "Team Goals": {
+     "Horsens Over 0.5": 0.7313252723766983,
+     "Horsens Over 1.5": 0.3782184437258488,
+     "FC Copenhagen Over 0.5": 0.8501932940040714,
+     "FC Copenhagen Over 1.5": 0.5657980598559498
+    },
+    "BTTS": {
+     "Yes": 0.6318067727842436,
+     "No": 0.36819322721575654
+    },
+    "Correct Score": {
+     "1-1": 0.11046082968733274,
+     "1-2": 0.095321198575673,
+     "0-2": 0.07252875046879666,
+     "0-1": 0.06637088159823797
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 0.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 60.0,
+    "btts": 20.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
    "league": "Serie A",
    "div": "I1",
    "date": "2026-12-06",
@@ -6272,6 +6833,57 @@
     "fts": 20.0,
     "cs": 40.0,
     "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "MLS",
+   "div": "USA",
+   "date": "2026-12-06",
+   "time": "18:00",
+   "home": "Charlotte",
+   "away": "FC Cincinnati",
+   "xg_home": 2.0,
+   "xg_away": 1.36,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5215672631788776,
+     "Draw": 0.22045857671151148,
+     "Away Win": 0.257974160109611
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9633027598966426,
+     "Over 1.5": 0.8503863157099908,
+     "Over 2.5": 0.6523115753854857,
+     "Over 3.5": 0.43268737241561894
+    },
+    "Team Goals": {
+     "Charlotte Over 0.5": 0.8646120366766141,
+     "Charlotte Over 1.5": 0.5938876774979305,
+     "FC Cincinnati Over 0.5": 0.7432194478560037,
+     "FC Cincinnati Over 1.5": 0.3941176455038998
+    },
+    "BTTS": {
+     "Yes": 0.6445287246359754,
+     "No": 0.35547127536402456
+    },
+    "Correct Score": {
+     "1-1": 0.0964426058574242,
+     "2-1": 0.09449236286226174,
+     "2-0": 0.06950351142756335,
+     "1-0": 0.06758450630120463
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 60.0,
+    "btts": 20.0
    },
    "thin_home": false,
    "thin_away": false
@@ -6529,6 +7141,57 @@
     "btts": 40.0
    },
    "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Norwegian Eliteserien",
+   "div": "NOR",
+   "date": "2026-12-06",
+   "time": "19:15",
+   "home": "Ham-Kam",
+   "away": "Sandefjord",
+   "xg_home": 1.58,
+   "xg_away": 1.45,
+   "markets": {
+    "Result": {
+     "Home Win": 0.40750259626081836,
+     "Draw": 0.23839928822457057,
+     "Away Win": 0.35409811551461096
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9530074134534101,
+     "Over 1.5": 0.8035856724356847,
+     "Over 2.5": 0.5830654533660045,
+     "Over 3.5": 0.3590525638864218
+    },
+    "Team Goals": {
+     "Ham-Kam Over 0.5": 0.7929979851152152,
+     "Ham-Kam Over 1.5": 0.46696409141676326,
+     "Sandefjord Over 0.5": 0.7661387344793891,
+     "Sandefjord Over 1.5": 0.42633185465466994
+    },
+    "BTTS": {
+     "Yes": 0.6061293061411944,
+     "No": 0.3938706938588056
+    },
+    "Correct Score": {
+     "1-1": 0.10937139351509302,
+     "2-1": 0.0872475218612977,
+     "1-2": 0.08048941934839848,
+     "1-0": 0.07766386560261446
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "thin_home": true,
    "thin_away": false
   },
   {
@@ -6836,6 +7499,159 @@
    },
    "thin_home": false,
    "thin_away": true
+  },
+  {
+   "league": "MLS",
+   "div": "USA",
+   "date": "2026-12-06",
+   "time": "21:45",
+   "home": "FC Dallas",
+   "away": "St. Louis City",
+   "xg_home": 1.95,
+   "xg_away": 1.4,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5030028984131903,
+     "Draw": 0.22377574510877218,
+     "Away Win": 0.2732213564780374
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9627959158940826,
+     "Over 1.5": 0.8488109434806634,
+     "Over 2.5": 0.6496235384498744,
+     "Over 3.5": 0.42968395433966067
+    },
+    "Team Goals": {
+     "FC Dallas Over 0.5": 0.8577540932939596,
+     "FC Dallas Over 1.5": 0.5803454763363078,
+     "St. Louis City Over 0.5": 0.7522359186420986,
+     "St. Louis City Over 1.5": 0.4065360119185308
+    },
+    "BTTS": {
+     "Yes": 0.6471940960419756,
+     "No": 0.3528059039580244
+    },
+    "Correct Score": {
+     "1-1": 0.0978607907105477,
+     "2-1": 0.09351243870372437,
+     "2-0": 0.067020624016228,
+     "1-2": 0.0669036989814125
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Argentina Liga",
+   "div": "ARG",
+   "date": "2026-12-06",
+   "time": "23:00",
+   "home": "River Plate",
+   "away": "Independiente",
+   "xg_home": 1.38,
+   "xg_away": 0.78,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4989449637032921,
+     "Draw": 0.2995945979721529,
+     "Away Win": 0.20146043832455487
+    },
+    "Total Goals": {
+     "Over 0.5": 0.8735991958256591,
+     "Over 1.5": 0.6468692273206054,
+     "Over 2.5": 0.36670523137407685,
+     "Over 3.5": 0.1729575830672659
+    },
+    "Team Goals": {
+     "River Plate Over 0.5": 0.7480420917753297,
+     "River Plate Over 1.5": 0.400719758168998,
+     "Independiente Over 0.5": 0.5425616677237373,
+     "Independiente Over 1.5": 0.18479311123152548
+    },
+    "BTTS": {
+     "Yes": 0.4170045636734078,
+     "No": 0.5829954363265921
+    },
+    "Correct Score": {
+     "1-0": 0.1477329502149482,
+     "1-1": 0.13540660876407565,
+     "0-0": 0.1264008041743408,
+     "2-0": 0.10950652195018404
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 60.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "MLS",
+   "div": "USA",
+   "date": "2026-12-07",
+   "time": "00:30",
+   "home": "Vancouver Whitecaps",
+   "away": "San Jose Earthquakes",
+   "xg_home": 2.41,
+   "xg_away": 1.04,
+   "markets": {
+    "Result": {
+     "Home Win": 0.6732453959439021,
+     "Draw": 0.18120022914680026,
+     "Away Win": 0.14555437490929773
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9665086315484273,
+     "Over 1.5": 0.8599678126646034,
+     "Over 2.5": 0.669119952977414,
+     "Over 3.5": 0.45174497996448426
+    },
+    "Team Goals": {
+     "Vancouver Whitecaps Over 0.5": 0.9097353393486785,
+     "Vancouver Whitecaps Over 1.5": 0.6926440378977036,
+     "San Jose Earthquakes Over 0.5": 0.6470386245376393,
+     "San Jose Earthquakes Over 1.5": 0.27946582663152697
+    },
+    "BTTS": {
+     "Yes": 0.5902653323378904,
+     "No": 0.40973466766210964
+    },
+    "Correct Score": {
+     "2-1": 0.09595783903246433,
+     "2-0": 0.09214340953474358,
+     "1-1": 0.08142828674785318,
+     "3-1": 0.07692789924527284
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "thin_home": false,
+   "thin_away": false
   },
   {
    "league": "La Liga 2",
@@ -7346,11 +8162,930 @@
    },
    "thin_home": false,
    "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "Blackburn",
+   "away": "Norwich",
+   "xg_home": 1.26,
+   "xg_away": 1.31,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3532164407130312,
+     "Draw": 0.27039057731306804,
+     "Away Win": 0.37639298197390064
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9212548802712834,
+     "Over 1.5": 0.7300352892894135,
+     "Over 2.5": 0.4749925345227292,
+     "Over 3.5": 0.2583261130509275
+    },
+    "Team Goals": {
+     "Blackburn Over 0.5": 0.717001287297155,
+     "Blackburn Over 1.5": 0.359768324004734,
+     "Norwich Over 0.5": 0.7306014219924919,
+     "Norwich Over 1.5": 0.377268095505924
+    },
+    "BTTS": {
+     "Yes": 0.5263478290183634,
+     "No": 0.47365217098163653
+    },
+    "Correct Score": {
+     "1-1": 0.1287279801993799,
+     "0-1": 0.097487207602098,
+     "1-0": 0.09373238337977165,
+     "1-2": 0.08277428455805143
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "West Brom",
+   "away": "Cardiff",
+   "xg_home": 1.81,
+   "xg_away": 1.07,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5457594262810499,
+     "Draw": 0.23456550829004158,
+     "Away Win": 0.21967506542890836
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9415191944066522,
+     "Over 1.5": 0.7838151970910135,
+     "Over 2.5": 0.5486169767905599,
+     "Over 3.5": 0.32515772525178904
+    },
+    "Team Goals": {
+     "West Brom Over 0.5": 0.836390251249074,
+     "West Brom Over 1.5": 0.5402116848777659,
+     "Cardiff Over 0.5": 0.6557514697455603,
+     "Cardiff Over 1.5": 0.288647787299525
+    },
+    "BTTS": {
+     "Yes": 0.5506225265879822,
+     "No": 0.44937747341201767
+    },
+    "Correct Score": {
+     "1-1": 0.1108866324270382,
+     "1-0": 0.09980064611564633,
+     "2-1": 0.09841398570988294,
+     "2-0": 0.09228692480383612
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 0.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "Wrexham",
+   "away": "Charlton",
+   "xg_home": 1.46,
+   "xg_away": 0.95,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4872924269689604,
+     "Draw": 0.2698006185645956,
+     "Away Win": 0.24290695446644403
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9076759762774818,
+     "Over 1.5": 0.6961161533272676,
+     "Over 2.5": 0.4327973940122255,
+     "Over 3.5": 0.22328587178053527
+    },
+    "Team Goals": {
+     "Wrexham Over 0.5": 0.7677777597537396,
+     "Wrexham Over 1.5": 0.42871915620225226,
+     "Charlton Over 0.5": 0.613081047259424,
+     "Charlton Over 1.5": 0.24568601006296545
+    },
+    "BTTS": {
+     "Yes": 0.47318283073568185,
+     "No": 0.5268171692643181
+    },
+    "Correct Score": {
+     "1-0": 0.12871536208045886,
+     "1-1": 0.12704128598694278,
+     "2-0": 0.09577137784208035,
+     "0-0": 0.09232402372251827
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "Millwall",
+   "away": "Sheffield United",
+   "xg_home": 1.32,
+   "xg_away": 1.19,
+   "markets": {
+    "Result": {
+     "Home Win": 0.39506431437035455,
+     "Draw": 0.273413213851212,
+     "Away Win": 0.3315224717784334
+    },
+    "Total Goals": {
+     "Over 0.5": 0.916625665842751,
+     "Over 1.5": 0.718347273390352,
+     "Over 2.5": 0.4600908351578141,
+     "Over 3.5": 0.24568700495254145
+    },
+    "Team Goals": {
+     "Millwall Over 0.5": 0.7340658552526206,
+     "Millwall Over 1.5": 0.38183428770744415,
+     "Sheffield United Over 0.5": 0.6960026282045321,
+     "Sheffield United Over 1.5": 0.3340219283833354
+    },
+    "BTTS": {
+     "Yes": 0.5134428176144018,
+     "No": 0.48655718238559825
+    },
+    "Correct Score": {
+     "1-1": 0.13003208240249015,
+     "1-0": 0.10454641771376147,
+     "0-1": 0.09373197473863763,
+     "2-1": 0.08443798644840952
+    }
+   },
+   "form_home": {
+    "fts": 80.0,
+    "cs": 0.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "Swansea",
+   "away": "Bolton",
+   "xg_home": 1.88,
+   "xg_away": 1.31,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5043397636498778,
+     "Draw": 0.22916407258661492,
+     "Away Win": 0.2664961637635074
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9569206467233318,
+     "Over 1.5": 0.8298383344794383,
+     "Over 2.5": 0.6185405133310478,
+     "Over 3.5": 0.3958217956701781
+    },
+    "Team Goals": {
+     "Swansea Over 0.5": 0.8470497592579939,
+     "Swansea Over 1.5": 0.5598631575219286,
+     "Bolton Over 0.5": 0.7315034783701443,
+     "Bolton Over 1.5": 0.37845271057091523
+    },
+    "BTTS": {
+     "Yes": 0.6216325909048062,
+     "No": 0.3783674090951938
+    },
+    "Correct Score": {
+     "1-1": 0.10340419589955975,
+     "2-1": 0.09518868979730909,
+     "1-0": 0.07509585796984167,
+     "2-0": 0.07239137948459277
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "20:45",
+   "home": "QPR",
+   "away": "Wolves",
+   "xg_home": 1.23,
+   "xg_away": 1.33,
+   "markets": {
+    "Result": {
+     "Home Win": 0.34121272154178794,
+     "Draw": 0.2707106290419565,
+     "Away Win": 0.3880766494162554
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9204750837349704,
+     "Over 1.5": 0.7280420429253327,
+     "Over 2.5": 0.4724288468249932,
+     "Over 3.5": 0.25613090832153773
+    },
+    "Team Goals": {
+     "QPR Over 0.5": 0.7083335608357872,
+     "QPR Over 1.5": 0.34895834969316175,
+     "Wolves Over 0.5": 0.7359433078923864,
+     "Wolves Over 1.5": 0.38432762696331274
+    },
+    "BTTS": {
+     "Yes": 0.5238017849932032,
+     "No": 0.4761982150067966
+    },
+    "Correct Score": {
+     "1-1": 0.12887040071546488,
+     "0-1": 0.10004605247036188,
+     "1-0": 0.09238698833927599,
+     "1-2": 0.08413126382983063
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "21:00",
+   "home": "West Ham",
+   "away": "Middlesbrough",
+   "xg_home": 1.9,
+   "xg_away": 1.41,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4876805905943544,
+     "Draw": 0.22721825065523896,
+     "Away Win": 0.2851011587504065
+    },
+    "Total Goals": {
+     "Over 0.5": 0.961349892084419,
+     "Over 1.5": 0.8439421995259156,
+     "Over 2.5": 0.6415525092874893,
+     "Over 3.5": 0.420738484634251
+    },
+    "Team Goals": {
+     "West Ham Over 0.5": 0.8496942661529154,
+     "West Ham Over 1.5": 0.5648515408136997,
+     "Middlesbrough Over 0.5": 0.755807822756874,
+     "Middlesbrough Over 1.5": 0.4115456779116958
+    },
+    "BTTS": {
+     "Yes": 0.6441521968253707,
+     "No": 0.3558478031746293
+    },
+    "Correct Score": {
+     "1-1": 0.10000719108416009,
+     "2-1": 0.0929167457544606,
+     "1-2": 0.0691228967633306,
+     "1-0": 0.06760974175711328
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 40.0,
+    "btts": 20.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-08",
+   "time": "21:00",
+   "home": "Birmingham",
+   "away": "Watford",
+   "xg_home": 1.69,
+   "xg_away": 0.96,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5426640926657578,
+     "Draw": 0.24604328569034667,
+     "Away Win": 0.2112926216438954
+    },
+    "Total Goals": {
+     "Over 0.5": 0.92656757718987,
+     "Over 1.5": 0.7430737116366134,
+     "Over 2.5": 0.49229069344758764,
+     "Over 3.5": 0.27336533641435085
+    },
+    "Team Goals": {
+     "Birmingham Over 0.5": 0.8146725686856641,
+     "Birmingham Over 1.5": 0.5022785713036838,
+     "Watford Over 0.5": 0.6160676636283571,
+     "Watford Over 1.5": 0.24853347826477656
+    },
+    "BTTS": {
+     "Yes": 0.504172655124151,
+     "No": 0.49582734487584895
+    },
+    "Correct Score": {
+     "1-0": 0.11765892817147891,
+     "1-1": 0.11709470245212021,
+     "2-0": 0.10108584607969226,
+     "2-1": 0.09676836403465827
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 80.0,
+    "cs": 60.0,
+    "btts": 0.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "La Liga",
+   "div": "SP1",
+   "date": "2026-12-09",
+   "time": "20:00",
+   "home": "Vallecano",
+   "away": "Ath Bilbao",
+   "xg_home": 1.31,
+   "xg_away": 1.13,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4039866531593302,
+     "Draw": 0.2806646540564484,
+     "Away Win": 0.31534869278422134
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9088392216833326,
+     "Over 1.5": 0.7046442097462974,
+     "Over 2.5": 0.4411196820083729,
+     "Over 3.5": 0.2300147488449045
+    },
+    "Team Goals": {
+     "Vallecano Over 0.5": 0.7309810300039956,
+     "Vallecano Over 1.5": 0.3777662426477371,
+     "Ath Bilbao Over 0.5": 0.6765208109285077,
+     "Ath Bilbao Over 1.5": 0.3114355566378699
+    },
+    "BTTS": {
+     "Yes": 0.4986626192491707,
+     "No": 0.5013373807508293
+    },
+    "Correct Score": {
+     "1-1": 0.13309225051868495,
+     "1-0": 0.11011889292455027,
+     "0-1": 0.09407611901248489,
+     "0-0": 0.09116077831666744
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 40.0,
+    "btts": 0.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-09",
+   "time": "20:45",
+   "home": "Preston",
+   "away": "Portsmouth",
+   "xg_home": 1.2,
+   "xg_away": 1.13,
+   "markets": {
+    "Result": {
+     "Home Win": 0.37297422129144403,
+     "Draw": 0.2866190509039631,
+     "Away Win": 0.3404067278045928
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9000016072359509,
+     "Over 1.5": 0.6784312676159261,
+     "Over 2.5": 0.41167532990996947,
+     "Over 3.5": 0.20660455159115249
+    },
+    "Team Goals": {
+     "Preston Over 0.5": 0.6981181062369649,
+     "Preston Over 1.5": 0.3365482815904012,
+     "Portsmouth Over 0.5": 0.6774274904737332,
+     "Portsmouth Over 1.5": 0.31246012536893863
+    },
+    "BTTS": {
+     "Yes": 0.47554398947474713,
+     "No": 0.524456010525253
+    },
+    "Correct Score": {
+     "1-1": 0.134580778915024,
+     "1-0": 0.1140128929928493,
+     "0-1": 0.10755744662717535,
+     "0-0": 0.09999839276404926
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-09",
+   "time": "20:45",
+   "home": "Derby",
+   "away": "Bristol City",
+   "xg_home": 1.26,
+   "xg_away": 1.21,
+   "markets": {
+    "Result": {
+     "Home Win": 0.37264727784277085,
+     "Draw": 0.2773049135558593,
+     "Away Win": 0.35004780860137
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9124569568305931,
+     "Over 1.5": 0.7080761142618129,
+     "Over 2.5": 0.44726343954231434,
+     "Over 3.5": 0.2350392307484327
+    },
+    "Team Goals": {
+     "Derby Over 0.5": 0.7152753188852582,
+     "Derby Over 1.5": 0.35759486549146324,
+     "Bristol City Over 0.5": 0.7015338265619051,
+     "Bristol City Over 1.5": 0.3406587518902427
+    },
+    "BTTS": {
+     "Yes": 0.5043521886165705,
+     "No": 0.4956478113834296
+    },
+    "Correct Score": {
+     "1-1": 0.1316403174407882,
+     "1-0": 0.10419315912434061,
+     "0-1": 0.10018768344443943,
+     "0-0": 0.08754304316940704
+    }
+   },
+   "form_home": {
+    "fts": 80.0,
+    "cs": 20.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 0.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-09",
+   "time": "21:00",
+   "home": "Southampton",
+   "away": "Burnley",
+   "xg_home": 1.9,
+   "xg_away": 1.13,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5505390896065615,
+     "Draw": 0.2272797008470807,
+     "Away Win": 0.22218120954635776
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9495497585496524,
+     "Over 1.5": 0.8071269453722671,
+     "Over 2.5": 0.5831600920814536,
+     "Over 3.5": 0.35914724444391766
+    },
+    "Team Goals": {
+     "Southampton Over 0.5": 0.8500893523705633,
+     "Southampton Over 1.5": 0.5656007742009957,
+     "Burnley Over 0.5": 0.6772147293450564,
+     "Burnley Over 1.5": 0.31221947182085996
+    },
+    "BTTS": {
+     "Yes": 0.5777543231659674,
+     "No": 0.4222456768340325
+    },
+    "Correct Score": {
+     "1-1": 0.1058982743329158,
+     "2-1": 0.09852680845402113,
+     "1-0": 0.08976743022148183,
+     "2-0": 0.08713264591250389
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Bundesliga",
+   "div": "D1",
+   "date": "2026-12-11",
+   "time": "20:30",
+   "home": "Hamburg",
+   "away": "Schalke 04",
+   "xg_home": 1.74,
+   "xg_away": 1.0,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5403813784529956,
+     "Draw": 0.25290758981766115,
+     "Away Win": 0.20671103172934335
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9270508145783569,
+     "Over 1.5": 0.767161069506412,
+     "Over 2.5": 0.5163987414265029,
+     "Over 3.5": 0.29499672151052186
+    },
+    "Team Goals": {
+     "Hamburg Over 0.5": 0.8250764717131082,
+     "Hamburg Over 1.5": 0.52011327141913,
+     "Schalke 04 Over 0.5": 0.6312863027758481,
+     "Schalke 04 Over 1.5": 0.2634078032084201
+    },
+    "BTTS": {
+     "Yes": 0.5293119599105995,
+     "No": 0.4706880400894006
+    },
+    "Correct Score": {
+     "1-1": 0.12064188912291947,
+     "1-0": 0.10399162452221244,
+     "2-0": 0.09801801878932878,
+     "2-1": 0.09779599172544183
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Ligue 1",
+   "div": "F1",
+   "date": "2026-12-11",
+   "time": "20:45",
+   "home": "Auxerre",
+   "away": "Toulouse",
+   "xg_home": 1.21,
+   "xg_away": 1.35,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3316434914466111,
+     "Draw": 0.27334612757339255,
+     "Away Win": 0.3950103809799963
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9187232413445298,
+     "Over 1.5": 0.7282091476599727,
+     "Over 2.5": 0.4709695516812263,
+     "Over 3.5": 0.25488522530082536
+    },
+    "Team Goals": {
+     "Auxerre Over 0.5": 0.7023377364560953,
+     "Auxerre Over 1.5": 0.34163184151349096,
+     "Toulouse Over 0.5": 0.7397670819741397,
+     "Toulouse Over 1.5": 0.3894471478732305
+    },
+    "BTTS": {
+     "Yes": 0.5233815770857052,
+     "No": 0.47661842291429485
+    },
+    "Correct Score": {
+     "1-1": 0.13017770457335984,
+     "0-1": 0.10046178532177091,
+     "1-0": 0.09005230836278616,
+     "1-2": 0.08505321092483019
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 0.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Serie A",
+   "div": "I1",
+   "date": "2026-12-11",
+   "time": "20:45",
+   "home": "Udinese",
+   "away": "Frosinone",
+   "xg_home": 1.5,
+   "xg_away": 1.82,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3184635556813266,
+     "Draw": 0.2286721017574769,
+     "Away Win": 0.4528643425611961
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9628956131362065,
+     "Over 1.5": 0.8459089775035646,
+     "Over 2.5": 0.6460271494733174,
+     "Over 3.5": 0.42568480534466924
+    },
+    "Team Goals": {
+     "Udinese Over 0.5": 0.7775288967042406,
+     "Udinese Over 1.5": 0.4431640340890877,
+     "Frosinone Over 0.5": 0.8386771442789454,
+     "Frosinone Over 1.5": 0.5443676069852048
+    },
+    "BTTS": {
+     "Yes": 0.6533104278469795,
+     "No": 0.3466895721530205
+    },
+    "Correct Score": {
+     "1-1": 0.0996214811682585,
+     "1-2": 0.08976425016854456,
+     "2-1": 0.07395065016638429,
+     "2-2": 0.06745597682287786
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "home": "Bolton",
+   "away": "Wrexham",
+   "xg_home": 1.65,
+   "xg_away": 1.46,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4207507857282026,
+     "Draw": 0.24116704257126437,
+     "Away Win": 0.33808217170053295
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9532997948371803,
+     "Over 1.5": 0.8189247759788637,
+     "Over 2.5": 0.6011567917513941,
+     "Over 3.5": 0.37756109694637385
+    },
+    "Team Goals": {
+     "Bolton Over 0.5": 0.8081464708527698,
+     "Bolton Over 1.5": 0.4913916035411563,
+     "Wrexham Over 0.5": 0.7676978782813638,
+     "Wrexham Over 1.5": 0.42860253835348283
+    },
+    "BTTS": {
+     "Yes": 0.6225445542969535,
+     "No": 0.37745544570304645
+    },
+    "Correct Score": {
+     "1-1": 0.10954232268755243,
+     "2-1": 0.08866835011098176,
+     "1-2": 0.07839417027255391,
+     "1-0": 0.07145060445848286
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "La Liga",
+   "div": "SP1",
+   "date": "2026-12-11",
+   "time": "21:00",
+   "home": "Elche",
+   "away": "Sevilla",
+   "xg_home": 1.48,
+   "xg_away": 1.23,
+   "markets": {
+    "Result": {
+     "Home Win": 0.42655726937257527,
+     "Draw": 0.26277906241912724,
+     "Away Win": 0.3106636682082976
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9298691169382134,
+     "Over 1.5": 0.7578127624647192,
+     "Over 2.5": 0.5098822304827534,
+     "Over 3.5": 0.28907209672523615
+    },
+    "Team Goals": {
+     "Elche Over 0.5": 0.7731644884287985,
+     "Elche Over 1.5": 0.43664705704435525,
+     "Sevilla Over 0.5": 0.7079447990541569,
+     "Sevilla Over 1.5": 0.348479598211697
+    },
+    "BTTS": {
+     "Yes": 0.5512401705447421,
+     "No": 0.4487598294552581
+    },
+    "Correct Score": {
+     "1-1": 0.1248486982078039,
+     "1-0": 0.09439927389655632,
+     "2-1": 0.08972861065112059,
+     "0-1": 0.07765708057693786
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Primeira Liga",
+   "div": "P1",
+   "date": "2026-12-11",
+   "time": "21:15",
+   "home": "Academico Viseu",
+   "away": "Arouca",
+   "xg_home": 1.5,
+   "xg_away": 1.06,
+   "markets": {
+    "Result": {
+     "Home Win": 0.47913288949098903,
+     "Draw": 0.24824599462167088,
+     "Away Win": 0.27262111588734006
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9279396153624565,
+     "Over 1.5": 0.720015610646714,
+     "Over 2.5": 0.47191087807232907,
+     "Over 3.5": 0.2556883456183863
+    },
+    "Team Goals": {
+     "Academico Viseu Over 0.5": 0.7772326724981071,
+     "Academico Viseu Over 1.5": 0.4427190195559263,
+     "Arouca Over 0.5": 0.6535659600602307,
+     "Arouca Over 1.5": 0.28632410175750495
+    },
+    "BTTS": {
+     "Yes": 0.5028590171958814,
+     "No": 0.4971409828041189
+    },
+    "Correct Score": {
+     "1-0": 0.12100071679929247,
+     "1-1": 0.11773361493859665,
+     "2-1": 0.09223555847631004,
+     "2-0": 0.08700951818708232
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 80.0,
+    "btts": 0.0
+   },
+   "thin_home": true,
+   "thin_away": false
   }
  ],
  "skipped": [],
  "warnings": [
-  "No football-data.org API key was found (GitHub secret FOOTBALL_DATA_API_KEY). Only games in fixtures.csv are used, and that file usually lacks the weekend until late in the week, so expect few games."
+  "API-Football said: Free plans do not have access to this date, try from 2026-12-04 to 2026-12-06.",
+  "API-Football: could not match 49 team name(s), so those games were left out: AD Ceuta FC (SP2), ADO Den Haag (N1), Aldershot Town (EC), Alloa Athletic (SC2), Aris Thessalonikis (G1), Atletico Madrid (SP1), Austria Lustenau (AUT), Ayr Utd (SC1)"
  ],
  "shots_weight": {
   "E0": 0.5,
