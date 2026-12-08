@@ -1,189 +1,231 @@
 {
- "generated": "2026-12-07T16:33:15",
- "graded": 70,
- "pending": 288,
+ "generated": "2026-12-08T16:06:56",
+ "graded": 272,
+ "pending": 112,
  "missing": 0,
  "from": "2026-11-28",
- "to": "2026-12-04",
+ "to": "2026-12-07",
  "markets": [
   {
-   "n": 70,
-   "said": 0.425,
-   "actual": 0.371,
+   "n": 272,
+   "said": 0.443,
+   "actual": 0.43,
    "name": "Home win"
   },
   {
-   "n": 70,
-   "said": 0.247,
-   "actual": 0.271,
+   "n": 272,
+   "said": 0.245,
+   "actual": 0.298,
    "name": "Draw"
   },
   {
-   "n": 70,
-   "said": 0.328,
-   "actual": 0.357,
+   "n": 272,
+   "said": 0.311,
+   "actual": 0.272,
    "name": "Away win"
   },
   {
-   "n": 70,
-   "said": 0.937,
-   "actual": 0.914,
+   "n": 272,
+   "said": 0.935,
+   "actual": 0.93,
    "name": "Over 0.5 goals"
   },
   {
-   "n": 70,
-   "said": 0.783,
-   "actual": 0.771,
+   "n": 272,
+   "said": 0.779,
+   "actual": 0.794,
    "name": "Over 1.5 goals"
   },
   {
-   "n": 70,
-   "said": 0.55,
-   "actual": 0.586,
+   "n": 272,
+   "said": 0.545,
+   "actual": 0.551,
    "name": "Over 2.5 goals"
   },
   {
-   "n": 70,
-   "said": 0.564,
-   "actual": 0.557,
+   "n": 272,
+   "said": 0.555,
+   "actual": 0.585,
    "name": "Both teams score"
   },
   {
-   "n": 70,
-   "said": 0.777,
-   "actual": 0.786,
+   "n": 272,
+   "said": 0.782,
+   "actual": 0.798,
    "name": "Home team scores 1+"
   },
   {
-   "n": 70,
-   "said": 0.724,
-   "actual": 0.686,
+   "n": 272,
+   "said": 0.708,
+   "actual": 0.717,
    "name": "Away team scores 1+"
   }
  ],
  "buckets": [
   {
-   "n": 213,
-   "said": 0.32,
-   "actual": 0.315,
+   "n": 867,
+   "said": 0.322,
+   "actual": 0.331,
    "label": "under 50%"
   },
   {
-   "n": 87,
-   "said": 0.545,
-   "actual": 0.586,
+   "n": 346,
+   "said": 0.55,
+   "actual": 0.546,
    "label": "50-60%"
   },
   {
-   "n": 91,
-   "said": 0.646,
-   "actual": 0.626,
+   "n": 312,
+   "said": 0.65,
+   "actual": 0.683,
    "label": "60-70%"
   },
   {
-   "n": 100,
-   "said": 0.752,
-   "actual": 0.73,
+   "n": 379,
+   "said": 0.751,
+   "actual": 0.749,
    "label": "70-80%"
   },
   {
-   "n": 67,
-   "said": 0.842,
-   "actual": 0.866,
+   "n": 265,
+   "said": 0.843,
+   "actual": 0.879,
    "label": "80-90%"
   },
   {
-   "n": 72,
-   "said": 0.937,
-   "actual": 0.903,
+   "n": 279,
+   "said": 0.939,
+   "actual": 0.918,
    "label": "90%+"
   }
  ],
  "team_hi": {
   "p80": {
-   "n": 39,
-   "said": 0.851,
-   "actual": 0.846
+   "n": 155,
+   "said": 0.854,
+   "actual": 0.858
   },
   "p90": {
-   "n": 4,
-   "said": 0.916,
-   "actual": 0.75
+   "n": 22,
+   "said": 0.929,
+   "actual": 0.818
   }
  },
  "by_league": [
   {
-   "n": 38,
+   "n": 58,
    "said": 0.745,
-   "actual": 0.789,
+   "actual": 0.776,
    "name": "Premier League",
+   "games": 29
+  },
+  {
+   "n": 44,
+   "said": 0.735,
+   "actual": 0.773,
+   "name": "Championship",
+   "games": 22
+  },
+  {
+   "n": 40,
+   "said": 0.739,
+   "actual": 0.85,
+   "name": "La Liga",
+   "games": 20
+  },
+  {
+   "n": 38,
+   "said": 0.739,
+   "actual": 0.658,
+   "name": "Serie A",
    "games": 19
   },
   {
-   "n": 20,
-   "said": 0.733,
-   "actual": 0.6,
-   "name": "Championship",
-   "games": 10
+   "n": 34,
+   "said": 0.773,
+   "actual": 0.794,
+   "name": "Bundesliga",
+   "games": 17
+  },
+  {
+   "n": 34,
+   "said": 0.753,
+   "actual": 0.765,
+   "name": "Ligue 1",
+   "games": 17
+  },
+  {
+   "n": 26,
+   "said": 0.804,
+   "actual": 0.769,
+   "name": "Eredivisie",
+   "games": 13
+  },
+  {
+   "n": 22,
+   "said": 0.712,
+   "actual": 0.5,
+   "name": "La Liga 2",
+   "games": 11
   },
   {
    "n": 20,
-   "said": 0.735,
-   "actual": 0.8,
-   "name": "La Liga",
+   "said": 0.712,
+   "actual": 0.85,
+   "name": "Serie B",
    "games": 10
   }
  ],
  "accas_any": [
   {
    "legs": 2,
-   "days": 4,
-   "won": 3,
-   "said": 0.919,
+   "days": 8,
+   "won": 7,
+   "said": 0.936,
+   "actual": 0.875,
+   "breakeven": 1.14
+  },
+  {
+   "legs": 3,
+   "days": 8,
+   "won": 6,
+   "said": 0.895,
    "actual": 0.75,
    "breakeven": 1.33
   },
   {
-   "legs": 3,
-   "days": 4,
-   "won": 2,
-   "said": 0.864,
-   "actual": 0.5,
-   "breakeven": 2.0
-  },
-  {
    "legs": 5,
-   "days": 3,
-   "won": 1,
-   "said": 0.818,
-   "actual": 0.333,
-   "breakeven": 3.0
+   "days": 7,
+   "won": 5,
+   "said": 0.842,
+   "actual": 0.714,
+   "breakeven": 1.4
   }
  ],
  "accas_team": [
   {
    "legs": 2,
-   "days": 4,
-   "won": 2,
-   "said": 0.768,
+   "days": 8,
+   "won": 6,
+   "said": 0.828,
+   "actual": 0.75,
+   "breakeven": 1.33
+  },
+  {
+   "legs": 3,
+   "days": 8,
+   "won": 4,
+   "said": 0.725,
    "actual": 0.5,
    "breakeven": 2.0
   },
   {
-   "legs": 3,
-   "days": 4,
-   "won": 1,
-   "said": 0.643,
-   "actual": 0.25,
-   "breakeven": 4.0
-  },
-  {
    "legs": 5,
-   "days": 3,
-   "won": 1,
-   "said": 0.527,
-   "actual": 0.333,
-   "breakeven": 3.0
+   "days": 7,
+   "won": 3,
+   "said": 0.594,
+   "actual": 0.429,
+   "breakeven": 2.33
   }
  ]
 }
