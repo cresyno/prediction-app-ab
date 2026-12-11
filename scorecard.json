@@ -1,89 +1,89 @@
 {
- "generated": "2026-12-10T20:28:32",
- "graded": 309,
- "pending": 81,
+ "generated": "2026-12-11T21:35:23",
+ "graded": 310,
+ "pending": 189,
  "missing": 2,
  "from": "2026-11-28",
- "to": "2026-12-09",
+ "to": "2026-12-11",
  "markets": [
   {
-   "n": 309,
+   "n": 310,
    "said": 0.443,
-   "actual": 0.43,
+   "actual": 0.432,
    "name": "Home win"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.247,
-   "actual": 0.298,
+   "actual": 0.297,
    "name": "Draw"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.31,
-   "actual": 0.272,
+   "actual": 0.271,
    "name": "Away win"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.934,
    "actual": 0.939,
    "name": "Over 0.5 goals"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.776,
-   "actual": 0.796,
+   "actual": 0.797,
    "name": "Over 1.5 goals"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.541,
-   "actual": 0.544,
+   "actual": 0.545,
    "name": "Over 2.5 goals"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.553,
-   "actual": 0.583,
+   "actual": 0.584,
    "name": "Both teams score"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.781,
    "actual": 0.806,
    "name": "Home team scores 1+"
   },
   {
-   "n": 309,
+   "n": 310,
    "said": 0.706,
-   "actual": 0.715,
+   "actual": 0.716,
    "name": "Away team scores 1+"
   }
  ],
  "buckets": [
   {
-   "n": 999,
+   "n": 1002,
    "said": 0.325,
    "actual": 0.332,
    "label": "under 50%"
   },
   {
-   "n": 387,
+   "n": 389,
    "said": 0.55,
-   "actual": 0.545,
+   "actual": 0.548,
    "label": "50-60%"
   },
   {
-   "n": 357,
+   "n": 358,
    "said": 0.651,
-   "actual": 0.689,
+   "actual": 0.69,
    "label": "60-70%"
   },
   {
-   "n": 429,
+   "n": 431,
    "said": 0.75,
-   "actual": 0.748,
+   "actual": 0.749,
    "label": "70-80%"
   },
   {
@@ -93,7 +93,7 @@
    "label": "80-90%"
   },
   {
-   "n": 310,
+   "n": 311,
    "said": 0.938,
    "actual": 0.926,
    "label": "90%+"
