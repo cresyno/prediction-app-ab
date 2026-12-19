@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T07:17:22",
+ "generated": "2026-12-19T10:26:34",
  "times": "Nigerian time (WAT)",
  "leagues": 36,
  "matches": [
@@ -8366,11 +8366,62 @@
    },
    "thin_home": false,
    "thin_away": false
+  },
+  {
+   "league": "Primeira Liga",
+   "div": "P1",
+   "date": "2026-12-22",
+   "time": "19:45",
+   "home": "Sp Braga",
+   "away": "Academico Viseu",
+   "xg_home": 1.77,
+   "xg_away": 1.02,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5553909418398657,
+     "Draw": 0.22412568265152338,
+     "Away Win": 0.22048337550861097
+    },
+    "Total Goals": {
+     "Over 0.5": 0.94323993917429,
+     "Over 1.5": 0.7627398702171254,
+     "Over 2.5": 0.5283512082759193,
+     "Over 3.5": 0.30601647182695674
+    },
+    "Team Goals": {
+     "Sp Braga Over 0.5": 0.8301282832677122,
+     "Sp Braga Over 1.5": 0.5289942378874235,
+     "Academico Viseu Over 0.5": 0.6387172386500164,
+     "Academico Viseu Over 1.5": 0.270897294480229
+    },
+    "BTTS": {
+     "Yes": 0.525605582743438,
+     "No": 0.4743944172565619
+    },
+    "Correct Score": {
+     "1-0": 0.11340620152207538,
+     "1-1": 0.10615144568880658,
+     "2-1": 0.0981756803313131,
+     "2-0": 0.09643082559747591
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
   }
  ],
  "skipped": [],
  "warnings": [
-  "No football-data.org API key was found (GitHub secret FOOTBALL_DATA_API_KEY). Only games in fixtures.csv are used, and that file usually lacks the weekend until late in the week, so expect few games."
+  "API-Football said: Your account is suspended, check on https://dashboard.api-football.com."
  ],
  "shots_weight": {
   "E0": 0.5,
