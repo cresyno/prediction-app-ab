@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T07:26:53",
+ "generated": "2026-12-20T10:31:35",
  "times": "Nigerian time (WAT)",
  "leagues": 36,
  "matches": [
@@ -2960,11 +2960,980 @@
    },
    "thin_home": false,
    "thin_away": false
+  },
+  {
+   "league": "Primeira Liga",
+   "div": "P1",
+   "date": "2026-12-22",
+   "time": "19:45",
+   "home": "Sp Braga",
+   "away": "Academico Viseu",
+   "xg_home": 1.77,
+   "xg_away": 1.02,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5553814790610758,
+     "Draw": 0.22412745888095634,
+     "Away Win": 0.22049106205796787
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9432393470127395,
+     "Over 1.5": 0.7627357267835889,
+     "Over 2.5": 0.5283463434870688,
+     "Over 3.5": 0.30601194639387147
+    },
+    "Team Goals": {
+     "Sp Braga Over 0.5": 0.8301229038140341,
+     "Sp Braga Over 1.5": 0.5289847018145529,
+     "Academico Viseu Over 0.5": 0.6387213255011365,
+     "Academico Viseu Over 1.5": 0.27090145530296134
+    },
+    "BTTS": {
+     "Yes": 0.5256048823024313,
+     "No": 0.47439511769756876
+    },
+    "Correct Score": {
+     "1-0": 0.11340712960986453,
+     "1-1": 0.10615229522063997,
+     "2-1": 0.09817526189752732,
+     "2-0": 0.09642934316682655
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": true
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "13:30",
+   "home": "Aston Villa",
+   "away": "Leeds",
+   "xg_home": 1.51,
+   "xg_away": 1.2,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4337092196033818,
+     "Draw": 0.2765816436505308,
+     "Away Win": 0.2897091367460874
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9221310616396909,
+     "Over 1.5": 0.7643599394923348,
+     "Over 2.5": 0.508702455614209,
+     "Over 3.5": 0.2880055873695874
+    },
+    "Team Goals": {
+     "Aston Villa Over 0.5": 0.7795013301265107,
+     "Aston Villa Over 1.5": 0.44613728241824024,
+     "Leeds Over 0.5": 0.6980965262393244,
+     "Leeds Over 1.5": 0.3365224355890685
+    },
+    "BTTS": {
+     "Yes": 0.555466794726144,
+     "No": 0.4445332052738561
+    },
+    "Correct Score": {
+     "1-1": 0.13183542637150053,
+     "2-1": 0.09111688294254043,
+     "1-0": 0.08934414006415227,
+     "0-0": 0.07786893836030909
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "13:30",
+   "home": "Bolton",
+   "away": "Burnley",
+   "xg_home": 1.65,
+   "xg_away": 1.46,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4199401962212336,
+     "Draw": 0.24082213177362904,
+     "Away Win": 0.33923767200513755
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9535247473495501,
+     "Over 1.5": 0.8189041954945231,
+     "Over 2.5": 0.601397392652662,
+     "Over 3.5": 0.37781062524147563
+    },
+    "Team Goals": {
+     "Bolton Over 0.5": 0.8078185140313656,
+     "Bolton Over 1.5": 0.4908504215583624,
+     "Burnley Over 0.5": 0.7683529613906854,
+     "Burnley Over 1.5": 0.42955969692818036
+    },
+    "BTTS": {
+     "Yes": 0.6226467280725009,
+     "No": 0.3773532719274989
+    },
+    "Correct Score": {
+     "1-1": 0.10934363532966024,
+     "2-1": 0.08855728987347132,
+     "1-2": 0.07852868646806864,
+     "1-0": 0.07146773940473633
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "13:30",
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
+   "xg_home": 1.36,
+   "xg_away": 1.35,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3715335676044081,
+     "Draw": 0.26170061263613115,
+     "Away Win": 0.366765819759461
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9316835917879879,
+     "Over 1.5": 0.7565720147763833,
+     "Over 2.5": 0.5104515825628484,
+     "Over 3.5": 0.2895874983485999
+    },
+    "Team Goals": {
+     "Sheffield United Over 0.5": 0.7442422484240981,
+     "Sheffield United Over 1.5": 0.39551021542371,
+     "Middlesbrough Over 0.5": 0.7415754591128729,
+     "Middlesbrough Over 1.5": 0.3918878414154889
+    },
+    "BTTS": {
+     "Yes": 0.5541341157489831,
+     "No": 0.44586588425101703
+    },
+    "Correct Score": {
+     "1-1": 0.12416960251735706,
+     "1-0": 0.08789858683807383,
+     "0-1": 0.08721299017353074,
+     "2-1": 0.08313906511372936
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Everton",
+   "away": "Sunderland",
+   "xg_home": 1.31,
+   "xg_away": 0.94,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4386191460793319,
+     "Draw": 0.3058386478126908,
+     "Away Win": 0.25554220610797723
+    },
+    "Total Goals": {
+     "Over 0.5": 0.881838823447398,
+     "Over 1.5": 0.6683068252939771,
+     "Over 2.5": 0.38917733157565154,
+     "Over 3.5": 0.1894556630780918
+    },
+    "Team Goals": {
+     "Everton Over 0.5": 0.7293042676556275,
+     "Everton Over 1.5": 0.3755699146282307,
+     "Sunderland Over 0.5": 0.608465601382319,
+     "Sunderland Over 1.5": 0.2413308790456391
+    },
+    "BTTS": {
+     "Yes": 0.4559310455905487,
+     "No": 0.5440689544094515
+    },
+    "Correct Score": {
+     "1-1": 0.14204264926043392,
+     "1-0": 0.12632468140222086,
+     "0-0": 0.118161176552602,
+     "2-0": 0.09049258529865585
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Fulham",
+   "away": "Brighton",
+   "xg_home": 1.2,
+   "xg_away": 1.36,
+   "markets": {
+    "Result": {
+     "Home Win": 0.31580637656680766,
+     "Draw": 0.2888480417471906,
+     "Away Win": 0.3953455816860017
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9108377251670559,
+     "Over 1.5": 0.7365293107277526,
+     "Over 2.5": 0.4713693708859563,
+     "Over 3.5": 0.25522623421267904
+    },
+    "Team Goals": {
+     "Fulham Over 0.5": 0.6974098308936812,
+     "Fulham Over 1.5": 0.33570079699907124,
+     "Brighton Over 0.5": 0.7444087988601283,
+     "Brighton Over 1.5": 0.39573736505074525
+    },
+    "BTTS": {
+     "Yes": 0.5309809045867536,
+     "No": 0.46901909541324655
+    },
+    "Correct Score": {
+     "1-1": 0.1379404975277835,
+     "0-1": 0.09368165806098076,
+     "0-0": 0.08916227483294409,
+     "1-2": 0.08602331932595314
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "form_away": {
+    "fts": 80.0,
+    "cs": 40.0,
+    "btts": 20.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Tottenham",
+   "away": "Bournemouth",
+   "xg_home": 1.45,
+   "xg_away": 1.39,
+   "markets": {
+    "Result": {
+     "Home Win": 0.37714640705816727,
+     "Draw": 0.272737904277086,
+     "Away Win": 0.35011568866474685
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9304945795540096,
+     "Over 1.5": 0.7865774082487198,
+     "Over 2.5": 0.5398711228897517,
+     "Over 3.5": 0.3168265811788305
+    },
+    "Team Goals": {
+     "Tottenham Over 0.5": 0.7653498377716298,
+     "Tottenham Over 1.5": 0.42518689717838387,
+     "Bournemouth Over 0.5": 0.7508454911719324,
+     "Bournemouth Over 1.5": 0.40459987511177686
+    },
+    "BTTS": {
+     "Yes": 0.5857007493895526,
+     "No": 0.4142992506104476
+    },
+    "Correct Score": {
+     "1-1": 0.12882120145609688,
+     "2-1": 0.08537042102531804,
+     "1-2": 0.08183834109609091,
+     "1-0": 0.07371185585546693
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Ipswich",
+   "away": "Brentford",
+   "xg_home": 1.21,
+   "xg_away": 1.86,
+   "markets": {
+    "Result": {
+     "Home Win": 0.2367919544776188,
+     "Draw": 0.24610136369152774,
+     "Away Win": 0.5171066818308534
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9437262448637149,
+     "Over 1.5": 0.8206707638309734,
+     "Over 2.5": 0.592021175563948,
+     "Over 3.5": 0.3681518917850878
+    },
+    "Team Goals": {
+     "Ipswich Over 0.5": 0.700937294052371,
+     "Ipswich Over 1.5": 0.33993808124549413,
+     "Brentford Over 0.5": 0.8445744556257018,
+     "Brentford Over 1.5": 0.5552353883755683
+    },
+    "BTTS": {
+     "Yes": 0.6017855048143578,
+     "No": 0.3982144951856421
+    },
+    "Correct Score": {
+     "1-1": 0.11424294677389835,
+     "1-2": 0.09722277575852718,
+     "0-2": 0.0805422986161448,
+     "0-1": 0.0767387531258637
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 0.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Portsmouth",
+   "away": "Watford",
+   "xg_home": 1.38,
+   "xg_away": 1.03,
+   "markets": {
+    "Result": {
+     "Home Win": 0.4458703116439065,
+     "Draw": 0.27534624676447117,
+     "Away Win": 0.2787834415916221
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9079686473007469,
+     "Over 1.5": 0.696323993123366,
+     "Over 2.5": 0.4332237781643896,
+     "Over 3.5": 0.2236285153281947
+    },
+    "Team Goals": {
+     "Portsmouth Over 0.5": 0.7481967039355606,
+     "Portsmouth Over 1.5": 0.4009329372053472,
+     "Watford Over 0.5": 0.6437519580785954,
+     "Watford Over 1.5": 0.27605835854891086
+    },
+    "BTTS": {
+     "Yes": 0.48398001471340923,
+     "No": 0.5160199852865907
+    },
+    "Correct Score": {
+     "1-1": 0.1300135859022097,
+     "1-0": 0.1213851154009491,
+     "0-0": 0.09203135269925296,
+     "0-1": 0.09025953877643163
+    }
+   },
+   "form_home": {
+    "fts": 60.0,
+    "cs": 40.0,
+    "btts": 0.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Blackburn",
+   "away": "Birmingham",
+   "xg_home": 1.18,
+   "xg_away": 1.23,
+   "markets": {
+    "Result": {
+     "Home Win": 0.3459321696673721,
+     "Draw": 0.2806122542621227,
+     "Away Win": 0.3734555760705051
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9077330948776082,
+     "Over 1.5": 0.6959224282195529,
+     "Over 2.5": 0.4326811636624773,
+     "Over 3.5": 0.22319262011501803
+    },
+    "Team Goals": {
+     "Blackburn Over 0.5": 0.6915384579831491,
+     "Blackburn Over 1.5": 0.32873889964522635,
+     "Birmingham Over 0.5": 0.708581947829522,
+     "Birmingham Over 1.5": 0.3492645040052547
+    },
+    "BTTS": {
+     "Yes": 0.49238731093506316,
+     "No": 0.5076126890649366
+    },
+    "Correct Score": {
+     "1-1": 0.1327358533008948,
+     "0-1": 0.10845996941724753,
+     "1-0": 0.1033506972408079,
+     "0-0": 0.09226690512239172
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 40.0,
+    "btts": 60.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "West Ham",
+   "away": "Norwich",
+   "xg_home": 2.04,
+   "xg_away": 1.3,
+   "markets": {
+    "Result": {
+     "Home Win": 0.5444147611201925,
+     "Draw": 0.21672791896826246,
+     "Away Win": 0.2388573199115451
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9628638767233666,
+     "Over 1.5": 0.8479558320027936,
+     "Over 2.5": 0.6486104384545957,
+     "Over 3.5": 0.42855445010368526
+    },
+    "Team Goals": {
+     "West Ham Over 0.5": 0.8702524727271477,
+     "West Ham Over 1.5": 0.6052853322862265,
+     "Norwich Over 0.5": 0.7269724576495498,
+     "Norwich Over 1.5": 0.37253281561915397
+    },
+    "BTTS": {
+     "Yes": 0.6343610536533308,
+     "No": 0.3656389463466692
+    },
+    "Correct Score": {
+     "2-1": 0.09589528216931317,
+     "1-1": 0.0956263331869762,
+     "2-0": 0.07386886259027774,
+     "1-0": 0.07063185237893282
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 0.0,
+    "btts": 100.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Wolves",
+   "away": "Swansea",
+   "xg_home": 1.73,
+   "xg_away": 0.95,
+   "markets": {
+    "Result": {
+     "Home Win": 0.554714792812275,
+     "Draw": 0.24140661380673342,
+     "Away Win": 0.2038785933809915
+    },
+    "Total Goals": {
+     "Over 0.5": 0.929043119294328,
+     "Over 1.5": 0.7488413403739959,
+     "Over 2.5": 0.500254551495809,
+     "Over 3.5": 0.2804238198694825
+    },
+    "Team Goals": {
+     "Wolves Over 0.5": 0.8220571844677402,
+     "Wolves Over 1.5": 0.514875365084984,
+     "Swansea Over 0.5": 0.6127953240604375,
+     "Swansea Over 1.5": 0.24541480993501696
+    },
+    "BTTS": {
+     "Yes": 0.5058093892338492,
+     "No": 0.4941906107661508
+    },
+    "Correct Score": {
+     "1-0": 0.11688564634689562,
+     "1-1": 0.11490920521654883,
+     "2-0": 0.10266470326768536,
+     "2-1": 0.09740846072556998
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "QPR",
+   "away": "Bristol City",
+   "xg_home": 1.49,
+   "xg_away": 1.1,
+   "markets": {
+    "Result": {
+     "Home Win": 0.45861908404975094,
+     "Draw": 0.26331876517720726,
+     "Away Win": 0.2780621507730417
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9224727891745045,
+     "Over 1.5": 0.7322380411351896,
+     "Over 2.5": 0.478172819103648,
+     "Over 3.5": 0.2610612665974652
+    },
+    "Team Goals": {
+     "QPR Over 0.5": 0.7738840751690693,
+     "QPR Over 1.5": 0.43771572625622945,
+     "Bristol City Over 0.5": 0.6670557449601683,
+     "Bristol City Over 1.5": 0.30089023510276275
+    },
+    "BTTS": {
+     "Yes": 0.518467030954733,
+     "No": 0.4815329690452669
+    },
+    "Correct Score": {
+     "1-1": 0.12533646755761083,
+     "1-0": 0.10968210781673705,
+     "2-1": 0.09150186189992555,
+     "2-0": 0.0832001333410461
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 0.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 60.0,
+    "cs": 0.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Stoke",
+   "away": "Wrexham",
+   "xg_home": 1.26,
+   "xg_away": 1.07,
+   "markets": {
+    "Result": {
+     "Home Win": 0.40477317284215425,
+     "Draw": 0.28418044823669314,
+     "Away Win": 0.3110463789211527
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9009573370203474,
+     "Over 1.5": 0.6798892855271363,
+     "Over 2.5": 0.4136460482250841,
+     "Over 3.5": 0.2081370242526734
+    },
+    "Team Goals": {
+     "Stoke Over 0.5": 0.7174691085762779,
+     "Stoke Over 1.5": 0.36035924741345016,
+     "Wrexham Over 0.5": 0.6578973195436256,
+     "Wrexham Over 1.5": 0.29094280468226164
+    },
+    "BTTS": {
+     "Yes": 0.4744090910995562,
+     "No": 0.5255909089004438
+    },
+    "Correct Score": {
+     "1-1": 0.13343116356708293,
+     "1-0": 0.11978015300933868,
+     "0-1": 0.10128789848387233,
+     "0-0": 0.09904266297965254
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 20.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Cardiff",
+   "away": "Millwall",
+   "xg_home": 1.58,
+   "xg_away": 1.43,
+   "markets": {
+    "Result": {
+     "Home Win": 0.41201944737323176,
+     "Draw": 0.24574096646339716,
+     "Away Win": 0.34223958616337113
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9487131310096281,
+     "Over 1.5": 0.8044689991982323,
+     "Over 2.5": 0.579197185692367,
+     "Over 3.5": 0.3551593391851611
+    },
+    "Team Goals": {
+     "Cardiff Over 0.5": 0.7950253593926813,
+     "Cardiff Over 1.5": 0.4701672114335413,
+     "Millwall Over 0.5": 0.7596854480868769,
+     "Millwall Over 1.5": 0.417043297332441
+    },
+    "BTTS": {
+     "Yes": 0.60599767646993,
+     "No": 0.3940023235300701
+    },
+    "Correct Score": {
+     "1-1": 0.11333857458609299,
+     "2-1": 0.08820601183518322,
+     "1-2": 0.07935335142810043,
+     "1-0": 0.07603966018285722
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 0.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 20.0,
+    "cs": 0.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Preston",
+   "away": "Derby",
+   "xg_home": 1.27,
+   "xg_away": 1.15,
+   "markets": {
+    "Result": {
+     "Home Win": 0.38955939254230865,
+     "Draw": 0.2793454123830087,
+     "Away Win": 0.33109519507468255
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9087483541209069,
+     "Over 1.5": 0.698342628808371,
+     "Over 2.5": 0.4356143897016528,
+     "Over 3.5": 0.22555364664919947
+    },
+    "Team Goals": {
+     "Preston Over 0.5": 0.7193715040998402,
+     "Preston Over 1.5": 0.36277023115792256,
+     "Derby Over 0.5": 0.6832638020052809,
+     "Derby Over 1.5": 0.31911660565430083
+    },
+    "BTTS": {
+     "Yes": 0.4938869519842141,
+     "No": 0.5061130480157859
+    },
+    "Correct Score": {
+     "1-1": 0.13222179679568974,
+     "1-0": 0.11058208835300025,
+     "0-1": 0.09982363695953586,
+     "0-0": 0.09125164587909307
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 20.0,
+    "btts": 60.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 60.0,
+    "btts": 20.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Championship",
+   "div": "E1",
+   "date": "2026-12-26",
+   "time": "16:00",
+   "home": "Charlton",
+   "away": "Southampton",
+   "xg_home": 1.16,
+   "xg_away": 1.61,
+   "markets": {
+    "Result": {
+     "Home Win": 0.2734279555060734,
+     "Draw": 0.25142127286105076,
+     "Away Win": 0.47515077163287567
+    },
+    "Total Goals": {
+     "Over 0.5": 0.93527660885243,
+     "Over 1.5": 0.7660954852028073,
+     "Over 2.5": 0.5236390849981157,
+     "Over 3.5": 0.30164879388483096
+    },
+    "Team Goals": {
+     "Charlton Over 0.5": 0.6872621678714487,
+     "Charlton Over 1.5": 0.32373881359346085,
+     "Southampton Over 0.5": 0.7998629827791914,
+     "Southampton Over 1.5": 0.4778917276371123
+    },
+    "BTTS": {
+     "Yes": 0.5518485417982103,
+     "No": 0.44815145820178975
+    },
+    "Correct Score": {
+     "1-1": 0.11917704490360218,
+     "0-1": 0.09855961808758273,
+     "1-2": 0.09414756664593386,
+     "0-2": 0.08099481242823281
+    }
+   },
+   "form_home": {
+    "fts": 40.0,
+    "cs": 20.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "18:30",
+   "home": "Hull",
+   "away": "Liverpool",
+   "xg_home": 1.26,
+   "xg_away": 1.56,
+   "markets": {
+    "Result": {
+     "Home Win": 0.295972331830824,
+     "Draw": 0.2703721474025969,
+     "Away Win": 0.4336555207665792
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9294717801092942,
+     "Over 1.5": 0.7834315218402172,
+     "Over 2.5": 0.5355123248977895,
+     "Over 3.5": 0.3127145551471398
+    },
+    "Team Goals": {
+     "Hull Over 0.5": 0.71565965350722,
+     "Hull Over 1.5": 0.35807793842607205,
+     "Liverpool Over 0.5": 0.7905589325902764,
+     "Liverpool Over 1.5": 0.4631368422965936
+    },
+    "BTTS": {
+     "Yes": 0.5767468059882019,
+     "No": 0.423253194011798
+    },
+    "Correct Score": {
+     "1-1": 0.12805582681627678,
+     "1-2": 0.09151650335623153,
+     "0-1": 0.0821236363898888,
+     "2-1": 0.07361903135805623
+    }
+   },
+   "form_home": {
+    "fts": 0.0,
+    "cs": 60.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 40.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "thin_home": true,
+   "thin_away": false
+  },
+  {
+   "league": "Premier League",
+   "div": "E0",
+   "date": "2026-12-26",
+   "time": "21:00",
+   "home": "Newcastle",
+   "away": "Man City",
+   "xg_home": 1.27,
+   "xg_away": 1.75,
+   "markets": {
+    "Result": {
+     "Home Win": 0.2683038149545948,
+     "Draw": 0.2547870836466178,
+     "Away Win": 0.47690910139878767
+    },
+    "Total Goals": {
+     "Over 0.5": 0.9412538862102634,
+     "Over 1.5": 0.8146024615442797,
+     "Over 2.5": 0.5822274065862446,
+     "Over 3.5": 0.35820693122064656
+    },
+    "Team Goals": {
+     "Newcastle Over 0.5": 0.7197300674119292,
+     "Newcastle Over 1.5": 0.36322609490970137,
+     "Man City Over 0.5": 0.8266216962140701,
+     "Man City Over 1.5": 0.5228140548264756
+    },
+    "BTTS": {
+     "Yes": 0.6050978774157363,
+     "No": 0.3949021225842639
+    },
+    "Correct Score": {
+     "1-1": 0.11846201930662997,
+     "1-2": 0.09489361995414042,
+     "0-1": 0.07499475889602175,
+     "0-2": 0.0746017731048389
+    }
+   },
+   "form_home": {
+    "fts": 20.0,
+    "cs": 40.0,
+    "btts": 40.0
+   },
+   "form_away": {
+    "fts": 0.0,
+    "cs": 20.0,
+    "btts": 80.0
+   },
+   "thin_home": false,
+   "thin_away": false
   }
  ],
  "skipped": [],
  "warnings": [
-  "No football-data.org API key was found (GitHub secret FOOTBALL_DATA_API_KEY). Only games in fixtures.csv are used, and that file usually lacks the weekend until late in the week, so expect few games."
+  "API-Football said: Your account is suspended, check on https://dashboard.api-football.com."
  ],
  "shots_weight": {
   "E0": 0.5,
