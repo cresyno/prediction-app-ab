@@ -1,114 +1,114 @@
 {
- "generated": "2026-12-26T11:23:51",
- "graded": 713,
- "pending": 131,
+ "generated": "2026-12-27T11:32:52",
+ "graded": 724,
+ "pending": 154,
  "missing": 10,
  "from": "2026-11-28",
- "to": "2026-12-23",
+ "to": "2026-12-26",
  "markets": [
   {
-   "n": 713,
+   "n": 724,
    "said": 0.437,
    "actual": 0.432,
    "name": "Home win"
   },
   {
-   "n": 713,
+   "n": 724,
    "said": 0.248,
-   "actual": 0.281,
+   "actual": 0.278,
    "name": "Draw"
   },
   {
-   "n": 713,
+   "n": 724,
    "said": 0.314,
-   "actual": 0.288,
+   "actual": 0.29,
    "name": "Away win"
   },
   {
-   "n": 713,
+   "n": 724,
    "said": 0.932,
-   "actual": 0.947,
+   "actual": 0.948,
    "name": "Over 0.5 goals"
   },
   {
-   "n": 713,
-   "said": 0.771,
-   "actual": 0.799,
+   "n": 724,
+   "said": 0.772,
+   "actual": 0.801,
    "name": "Over 1.5 goals"
   },
   {
-   "n": 713,
-   "said": 0.535,
-   "actual": 0.562,
+   "n": 724,
+   "said": 0.536,
+   "actual": 0.568,
    "name": "Over 2.5 goals"
   },
   {
-   "n": 713,
-   "said": 0.548,
-   "actual": 0.59,
+   "n": 724,
+   "said": 0.549,
+   "actual": 0.591,
    "name": "Both teams score"
   },
   {
-   "n": 713,
-   "said": 0.774,
-   "actual": 0.806,
+   "n": 724,
+   "said": 0.775,
+   "actual": 0.807,
    "name": "Home team scores 1+"
   },
   {
-   "n": 713,
+   "n": 724,
    "said": 0.706,
-   "actual": 0.731,
+   "actual": 0.732,
    "name": "Away team scores 1+"
   }
  ],
  "buckets": [
   {
-   "n": 2330,
+   "n": 2364,
    "said": 0.326,
    "actual": 0.33,
    "label": "under 50%"
   },
   {
-   "n": 912,
+   "n": 921,
    "said": 0.55,
    "actual": 0.586,
    "label": "50-60%"
   },
   {
-   "n": 811,
+   "n": 829,
    "said": 0.65,
-   "actual": 0.687,
+   "actual": 0.688,
    "label": "60-70%"
   },
   {
-   "n": 1004,
+   "n": 1020,
    "said": 0.751,
-   "actual": 0.766,
+   "actual": 0.769,
    "label": "70-80%"
   },
   {
-   "n": 655,
+   "n": 665,
    "said": 0.843,
-   "actual": 0.895,
+   "actual": 0.893,
    "label": "80-90%"
   },
   {
-   "n": 705,
+   "n": 717,
    "said": 0.937,
-   "actual": 0.939,
+   "actual": 0.94,
    "label": "90%+"
   }
  ],
  "team_hi": {
   "p80": {
-   "n": 374,
-   "said": 0.852,
-   "actual": 0.888
+   "n": 380,
+   "said": 0.853,
+   "actual": 0.887
   },
   "p90": {
-   "n": 50,
+   "n": 51,
    "said": 0.93,
-   "actual": 0.88
+   "actual": 0.882
   }
  },
  "by_league": [
@@ -125,6 +125,13 @@
    "actual": 0.776,
    "name": "Premier League",
    "games": 49
+  },
+  {
+   "n": 86,
+   "said": 0.764,
+   "actual": 0.872,
+   "name": "National League",
+   "games": 43
   },
   {
    "n": 80,
@@ -160,13 +167,6 @@
    "actual": 0.857,
    "name": "Bundesliga",
    "games": 35
-  },
-  {
-   "n": 64,
-   "said": 0.765,
-   "actual": 0.891,
-   "name": "National League",
-   "games": 32
   },
   {
    "n": 60,
@@ -291,53 +291,53 @@
  "accas_any": [
   {
    "legs": 2,
-   "days": 23,
-   "won": 21,
-   "said": 0.93,
-   "actual": 0.913,
-   "breakeven": 1.1
+   "days": 24,
+   "won": 22,
+   "said": 0.931,
+   "actual": 0.917,
+   "breakeven": 1.09
   },
   {
    "legs": 3,
-   "days": 22,
-   "won": 19,
-   "said": 0.888,
-   "actual": 0.864,
-   "breakeven": 1.16
+   "days": 23,
+   "won": 20,
+   "said": 0.89,
+   "actual": 0.87,
+   "breakeven": 1.15
   },
   {
    "legs": 5,
-   "days": 19,
-   "won": 15,
-   "said": 0.819,
-   "actual": 0.789,
-   "breakeven": 1.27
+   "days": 20,
+   "won": 16,
+   "said": 0.82,
+   "actual": 0.8,
+   "breakeven": 1.25
   }
  ],
  "accas_team": [
   {
    "legs": 2,
-   "days": 23,
-   "won": 17,
-   "said": 0.803,
-   "actual": 0.739,
-   "breakeven": 1.35
+   "days": 24,
+   "won": 18,
+   "said": 0.804,
+   "actual": 0.75,
+   "breakeven": 1.33
   },
   {
    "legs": 3,
-   "days": 22,
-   "won": 13,
+   "days": 23,
+   "won": 14,
    "said": 0.7,
-   "actual": 0.591,
-   "breakeven": 1.69
+   "actual": 0.609,
+   "breakeven": 1.64
   },
   {
    "legs": 5,
-   "days": 19,
+   "days": 20,
    "won": 9,
-   "said": 0.546,
-   "actual": 0.474,
-   "breakeven": 2.11
+   "said": 0.544,
+   "actual": 0.45,
+   "breakeven": 2.22
   }
  ]
 }
